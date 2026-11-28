@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LongPIE 个性化问题志愿者审核">
+  <title>LongPIE 志愿者审核</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand">LongPIE <span>志愿者审核</span></a>
+    <span id="reviewer" hidden></span>
+    <button id="export" type="button" class="primary" hidden>导出意见 JSON</button>
+  </header>
+  <main>
+    <p id="status" class="status" role="status">正在载入题库…</p>
+    <section id="welcome" class="welcome">
+      <h1>审核说明</h1>
+      <p>像读一条日常消息一样先读题面。想一想助手会用到哪些历史，再展开选项和标注，按三项标准判断。挑你有时间看的用户即可。</p>
+      <article class="example">
+        <h2>示例 · 一首两人都能听进去的歌</h2>
+        <blockquote>弗兰克·沃兰斯基晚点要过来。给我推荐一首可以跟他一起听的歌，再挑一小段，听完一遍我想跟着弹。</blockquote>
+        <p>菲利普喜欢偏阴郁的另类摇滚，弗兰克喜欢有律动的放克和灵魂乐，菲利普自己想练贝斯。参考推荐是 Gorillaz 的《Feel Good Inc.》，跟弹其中反复出现的贝斯动机。</p>
+        <dl class="rubric">
+          <dt>表达自然</dt>
+          <dd>朋友要来，一起听歌时顺手试弹几下，是同一件事。题面给了人名和要做的事，像有共同历史的用户会问的话。</dd>
+          <dt>证据绑定清晰</dt>
+          <dd>两人的口味一起决定歌曲，菲利普练的乐器决定跟弹的段落。每条历史都影响交付结果。</dd>
+          <dt>信息缺失会影响选择</dt>
+          <dd>不知道弗兰克喜欢什么，就不该直接假定他也爱阴郁摇滚。如果他确实也喜欢那种风格，《Would?》可以成为更贴合两人的选项。</dd>
+        </dl>
+      </article>
+      <p class="guide">条件题的相关历史已知。请检查助手能否自然想到要确认眼前的哪件事，以及两种情况是否真的导向不同选择。选「否」时请填写具体原因，例如哪条证据换掉后答案仍然一样。</p>
+      <form id="start">
+        <label for="name">审核者姓名</label>
+        <input id="name" maxlength="80" autocomplete="name" required>
+        <button class="primary" type="submit" id="start-button" disabled>进入审核</button>
+      </form>
+      <p class="guide">意见会暂存在这个浏览器。审核后下载 JSON 文件并交给组织者。</p>
+    </section>
+    <section id="workspace" hidden>
+      <nav aria-label="用户分页" class="navigation">
+        <button type="button" id="previous">上一位</button>
+        <label>选择用户 <select id="persona"></select></label>
+        <button type="button" id="next">下一位</button>
+      </nav>
+      <header class="persona-heading">
+        <div>
+          <p id="persona-id" class="eyebrow"></p>
+          <h1 id="persona-name" tabindex="-1"></h1>
+        </div>
+        <span id="progress"></span>
+      </header>
+      <details id="profile" class="profile">
+        <summary>查看完整画像</summary>
+        <div id="atoms"></div>
+      </details>
+      <div id="questions"></div>
+      <button id="next-bottom" type="button" class="primary">查看下一位</button>
+    </section>
+    <noscript>请启用 JavaScript 以填写审核表并导出意见。</noscript>
+  </main>
+</body>
+</html>
