@@ -119,6 +119,11 @@ function evidencePanel(q) {
     list.append(row);
   }
   section.append(list);
+  if (q.condition_evidence) {
+    section.append(node("h3", "所需条件证据"),
+      node("p", q.condition_evidence.value_zh || q.condition_evidence.value),
+      node("p", q.condition_evidence.value, "secondary"));
+  }
   return section;
 }
 
@@ -291,7 +296,7 @@ async function fetchRows(file) {
   return (await response.text()).trim().split(/\r?\n/).map(line => JSON.parse(line));
 }
 async function initialize() {
-  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl?fields=evidence")]);
+  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl?fields=condition-evidence")]);
   for (const profile of people) {
     personas.set(profile.persona_id, profile);
     questions.set(profile.persona_id, []);
