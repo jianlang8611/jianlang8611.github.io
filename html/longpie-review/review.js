@@ -97,8 +97,33 @@ function options(q) {
   section.append(list);
   return section;
 }
-function explanation(q) {
-  const section = details("展开证据和参考推理");
+const evidenceTypeLabels = {
+  "Identity & Background": "身份与背景",
+  "Relationships & Social Context": "关系与社交",
+  "Preferences & Values": "偏好与价值观",
+  "Episodic Experiences": "个人经历",
+  "Habits & Behavioral Patterns": "习惯与行为",
+  "Knowledge & Expertise": "知识与专长",
+  "Interaction & Learning Preferences": "互动与学习偏好",
+  "Personal Facts & Constraints": "个人事实与约束",
+  "Goals & Intentions": "目标与意图",
+};
+function evidencePanel(q) {
+  const section = details("展开证据");
+  const list = node("ul", "", "evidence");
+  for (const item of q.evidence) {
+    const row = node("li");
+    row.append(node("span", item.attribute_id, "atom-id"),
+      node("span", evidenceTypeLabels[item.dimension] || item.dimension, "tag"),
+      document.createTextNode(item.value));
+    list.append(row);
+  }
+  section.append(list);
+  return section;
+}
+
+function referencePanel(q) {
+  const section = details("展开参考标注");
   section.append(node("p", conditionLabels[q.evidence_condition]));
   if (q.current_condition) {
     const condition = q.current_condition;
@@ -106,25 +131,12 @@ function explanation(q) {
       node("p", condition.clarification, "secondary"));
     const branches = node("ul");
     for (const branch of condition.branches) {
-      branches.append(node("li", branch.value_zh + " · 选项 " + branch.option + " · " + branch.answer_zh));
+      branches.append(node("li", branch.value_zh + " · 选项 " + branch.option));
     }
     section.append(branches);
   } else {
-    section.append(node("p", "参考选项 " + q.correct_option + " · " + q.reference_answer_zh));
+    section.append(node("p", "参考选项 " + q.correct_option));
   }
-  if (q.reasoning.explanation_zh) section.append(node("p", q.reasoning.explanation_zh));
-  const evidence = node("ul", "", "evidence");
-  const reasoning = new Map(q.reasoning.by_attribute.map(item => [item.attribute_id, item]));
-  for (const item of q.evidence) {
-    const li = node("li");
-    const effect = reasoning.get(item.attribute_id);
-    const counterfactual = details("改变这条证据会怎样");
-    counterfactual.append(node("p", effect.if_changed_zh));
-    li.append(evidenceLabel(item.attribute_id, item.value, item.disclosure_status),
-      node("p", effect.effect_zh), counterfactual);
-    evidence.append(li);
-  }
-  section.append(evidence);
   return section;
 }
 
@@ -216,7 +228,7 @@ function render(id) {
     article.id = q.query_id;
     article.append(node("h2", q.query_id + " · " + q.domain, "question-title"),
       node("p", q.query_zh, "stem"), node("p", q.query, "secondary"),
-      options(q), explanation(q), feedback(q, article));
+      options(q), evidencePanel(q), referencePanel(q), feedback(q, article));
     $("questions").append(article);
   }
   window.scrollTo(0, 0);
@@ -279,7 +291,7 @@ async function fetchRows(file) {
   return (await response.text()).trim().split(/\r?\n/).map(line => JSON.parse(line));
 }
 async function initialize() {
-  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl")]);
+  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl?fields=evidence")]);
   for (const profile of people) {
     personas.set(profile.persona_id, profile);
     questions.set(profile.persona_id, []);
