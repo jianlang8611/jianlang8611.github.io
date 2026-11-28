@@ -296,7 +296,7 @@ async function fetchRows(file) {
   return (await response.text()).trim().split(/\r?\n/).map(line => JSON.parse(line));
 }
 async function initialize() {
-  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl?editorial=evidence-audit")]);
+  const [people, items] = await Promise.all([fetchRows("personas.jsonl"), fetchRows("questions.jsonl?editorial=question-wording")]);
   for (const profile of people) {
     personas.set(profile.persona_id, profile);
     questions.set(profile.persona_id, []);
