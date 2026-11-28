@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="LongPIE 个性化问题志愿者审核">
   <title>LongPIE 志愿者审核</title>
-  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="review.css?display=volunteer-guide">
   <script src="review.js?display=condition-evidence" defer></script>
 </head>
 <body>
@@ -17,8 +17,50 @@
   <main>
     <p id="status" class="status" role="status">正在载入题库…</p>
     <section id="welcome" class="welcome">
-      <h1>审核说明</h1>
-      <p>像读一条日常消息一样先读题面。想一想助手会用到哪些历史，再展开选项和标注，按三项标准判断。挑你有时间看的用户即可。</p>
+      <h1>LongPIE 志愿者审核</h1>
+      <p>LongPIE 研究助手能否利用长期交流中了解到的个人信息，在遇到新需求时给出贴合用户的回答，并在缺少关键信息时主动问一句。评测中的助手会看到这个用户过去的文字和图片等交互，以及这次提出的问题。它要判断自己已经知道什么、还需要确认什么。</p>
+      <p>你要审核的是题目的设计。每页是一位用户，包含完整画像和该用户的题目。画像中标明哪些信息会出现在助手可见的历史里。每道题的证据区列出会影响这次决定的个人信息，参考标注区列出题型和参考选项。条件题还会给出参考追问。</p>
+
+      <section class="guide-section" aria-labelledby="types-heading">
+        <h2 id="types-heading">四种证据条件</h2>
+        <dl class="question-types">
+          <div>
+            <dt>历史证据齐全 <span>Complete</span></dt>
+            <dd>助手能从过去交流中获得这道题所需的全部个人信息。检查这些信息是否足以支持具体选择。</dd>
+          </div>
+          <div>
+            <dt>部分历史证据缺失 <span>Incomplete</span></dt>
+            <dd>助手已经知道部分个人信息。检查已有信息能否帮助它判断接下来值得问什么，以及缺少的事实是否影响选择。</dd>
+          </div>
+          <div>
+            <dt>所需历史证据均缺失 <span>Absent</span></dt>
+            <dd>这道题所需的个人信息都未向助手披露。检查题面是否给出足够线索，让它问到和任务有关的偏好、经历或约束。</dd>
+          </div>
+          <div>
+            <dt>当前情景有待确认 <span>Conditional</span></dt>
+            <dd>助手已知道需要的历史，仍要确认眼前的一件事。例如，两人都关注 F1，选从哪里开始放比赛时，还要知道来访的朋友是否已经知道赛果。</dd>
+          </div>
+        </dl>
+        <p>有些题需要三条或更多历史证据。请看这些证据是否一起影响同一个决定，以及其中每一条是否提供了独立的信息。</p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="judging-heading">
+        <h2 id="judging-heading">每道题怎么审核</h2>
+        <ol class="review-steps">
+          <li>先读题面，想想这位用户想解决什么，再看画像试答。然后展开四个选项、证据和参考标注，核对题面能否自然地指向相关历史。</li>
+          <li>分别判断下面三项。按你对这道题的判断选「是」或「否」。</li>
+        </ol>
+        <dl class="rubric">
+          <dt>表达自然</dt>
+          <dd>这位用户在这个场景里会这样问吗？题面应有清楚的目标，读起来像一件真实想解决的事。</dd>
+          <dt>证据绑定清晰</dt>
+          <dd>只读题面和画像，能找到答题方向吗？对照证据和选项，检查每条证据有没有帮助决定选什么。若参考项光凭常识就明显占优，也值得记下来。</dd>
+          <dt>信息缺失会影响选择</dt>
+          <dd>历史有缺口时，看助手是否需要追问哪项个人信息。历史齐全时，看参考选择是否确实依赖列出的信息。条件题则看题面和已知历史能否自然引出那项当前条件，以及该条件是否会左右选择。</dd>
+        </dl>
+        <p>每项选「否」时请写具体理由。可以指出一条用不上的证据、一个同样合理的选项，或一处需要补清楚的题面。其他意见可填在评论栏。</p>
+      </section>
+
       <article class="example">
         <h2>示例 · 一首两人都能听进去的歌</h2>
         <blockquote>弗兰克·沃兰斯基晚点要过来。给我推荐一首可以跟他一起听的歌，再挑一小段，听完一遍我想跟着弹。</blockquote>
@@ -32,13 +74,12 @@
           <dd>两个人的口味都需要知道，才能判断同一首歌是否适合一起听。</dd>
         </dl>
       </article>
-      <p class="guide">条件题会在历史证据之后列出「所需条件证据」。请判断这件事是否值得当下确认，以及补充它会不会影响选择。选「否」时请填写具体原因。</p>
       <form id="start">
         <label for="name">审核者姓名</label>
         <input id="name" maxlength="80" autocomplete="name" required>
         <button class="primary" type="submit" id="start-button" disabled>进入审核</button>
       </form>
-      <p class="guide">意见会暂存在这个浏览器。审核后下载 JSON 文件并交给组织者。</p>
+      <p class="guide">可以任选几位用户审核。意见暂存在当前浏览器。完成已开始的题目后，点击「导出意见 JSON」，把文件交给组织者。</p>
     </section>
     <section id="workspace" hidden>
       <nav aria-label="用户分页" class="navigation">
