@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  if (location.protocol === "http:" && ["jianlang.org", "www.jianlang.org", "jianlang8611.github.io"].includes(location.hostname)) {
+    location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    return;
+  }
+
   const get = (id) => document.getElementById(id);
   const letters = "ABCDEFGH";
   const typeName = { single: "单选", multi: "多选" };
