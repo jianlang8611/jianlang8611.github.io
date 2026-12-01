@@ -603,7 +603,7 @@ var __spreadValues = (a, b) => {
     const viewIndex = visible.indexOf(question);
     get("position").textContent = (wrongOnly ? "错题 " : "第 ") + (viewIndex + 1) + " / " + visible.length + " 题";
     questionText.textContent = question.stem;
-    setImages("question-image", question.questionImage, "本题原书题面截图");
+    setImages("question-image", question.questionImage, "本题插图");
     get("announcement").textContent = "";
     choiceButtons(question);
     showAnswerState();
