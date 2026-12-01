@@ -1,29 +1,85 @@
-(() => {
+var __defProp = Object.defineProperty;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+(async () => {
   "use strict";
-
   if (location.protocol === "http:" && ["jianlang.org", "www.jianlang.org", "jianlang8611.github.io"].includes(location.hostname)) {
     location.replace("https://" + location.host + location.pathname + location.search + location.hash);
     return;
   }
-
   const get = (id) => document.getElementById(id);
   const letters = "ABCDEFGH";
   const typeName = { single: "单选", multi: "多选" };
   const chineseDigits = "〇一二三四五六七八九";
   const prefix = "psych-practice-books-v1:";
   const legacyKey = "psych-education-research-methods-practice-v1";
-
   function chapterNumber(number) {
     if (number < 10) return chineseDigits[number];
     if (number < 20) return "十" + (number === 10 ? "" : chineseDigits[number - 10]);
-    if (number < 100) return chineseDigits[Math.floor(number / 10)] + "十" +
-      (number % 10 === 0 ? "" : chineseDigits[number % 10]);
+    if (number < 100) return chineseDigits[Math.floor(number / 10)] + "十" + (number % 10 === 0 ? "" : chineseDigits[number % 10]);
     return String(number);
   }
-
-  const bookList = JSON.parse(get("exercise-data").textContent);
+  function fetchWithTimeout(url, options = {}, milliseconds = 2e4) {
+    return new Promise((resolve, reject) => {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = setTimeout(() => {
+        reject(new Error("连接超时，请重新加载"));
+        if (controller) controller.abort();
+      }, milliseconds);
+      fetch(url, __spreadValues(__spreadValues({}, options), controller ? { signal: controller.signal } : {})).then(
+        (response) => {
+          clearTimeout(timer);
+          resolve(response);
+        },
+        (error) => {
+          clearTimeout(timer);
+          reject(error);
+        }
+      );
+    });
+  }
+  const embedded = get("exercise-data");
+  let bookList;
+  if (embedded) bookList = JSON.parse(embedded.textContent);
+  else {
+    const response = await fetchWithTimeout(get("practice-app").getAttribute("data-questions"));
+    if (!response.ok) throw new Error("题目暂时未能加载");
+    bookList = await response.json();
+  }
+  if (!Array.isArray(bookList) || bookList.length !== 3 || bookList.some((book) => {
+    var _a;
+    return !((_a = book.groups) == null ? void 0 : _a.length);
+  })) {
+    throw new Error("题目数据未加载完整");
+  }
+  function replaceChildren(node, ...children) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    for (const child of children) node.appendChild(child);
+  }
+  for (const id of ["login-dialog", "map-dialog", "scan-dialog"]) {
+    const dialog = get(id);
+    if (typeof dialog.showModal !== "function") {
+      dialog.classList.add("fallback-dialog");
+      Object.defineProperty(dialog, "open", { get: () => dialog.hasAttribute("open") });
+      dialog.showModal = () => dialog.setAttribute("open", "");
+      dialog.close = () => dialog.removeAttribute("open");
+    }
+  }
   for (const book of bookList) {
-    const chapters = new Map();
+    const chapters = /* @__PURE__ */ new Map();
     for (const group of book.groups) {
       const chapter = group.chapter;
       if (!chapters.has(chapter)) {
@@ -43,11 +99,10 @@
     book.questions = [];
     for (const chapter of book.chapters) {
       const hasSeparateNumbering = new Set(chapter.questions.map((question) => question.number)).size < chapter.questions.length;
-      chapter.sections = hasSeparateNumbering || book.separateTypes
-        ? ["single", "multi"].map((kind) => ({
-          label: typeName[kind], questions: chapter.questions.filter((question) => question.kind === kind)
-        })).filter((section) => section.questions.length)
-        : [{ label: "", questions: chapter.questions.sort((a, b) => a.number - b.number) }];
+      chapter.sections = hasSeparateNumbering || book.separateTypes ? ["single", "multi"].map((kind) => ({
+        label: typeName[kind],
+        questions: chapter.questions.filter((question) => question.kind === kind)
+      })).filter((section) => section.questions.length) : [{ label: "", questions: chapter.questions.sort((a, b) => a.number - b.number) }];
       for (const section of chapter.sections) book.questions.push(...section.questions);
     }
     book.questionById = new Map(book.questions.map((question, index) => {
@@ -66,9 +121,9 @@
   const mapDialog = get("map-dialog");
   const practice = get("practice");
   const compact = matchMedia("(max-width: 860px)");
-  const cardStats = new Map();
-  const mapButtons = new Map();
-  const progressByBook = new Map();
+  const cardStats = /* @__PURE__ */ new Map();
+  const mapButtons = /* @__PURE__ */ new Map();
+  const progressByBook = /* @__PURE__ */ new Map();
   let storageUnavailable = false;
   let activeBook = null;
   let progress = null;
@@ -76,53 +131,46 @@
   const apiBase = "https://psych-api.47-77-191-166.sslip.io/api";
   const sessionKey = "psych-practice-session-v1";
   let session = readStorage(sessionKey);
-  if (!session?.token || session.username !== "hanjingli") session = null;
+  if (!(session == null ? void 0 : session.token) || session.username !== "hanjingli") session = null;
   let accountEpoch = 0;
   let syncPromise = null;
   let resetting = false;
   let syncTimer;
-  const revisions = new Map();
-
+  const revisions = /* @__PURE__ */ new Map();
   function storageKey(book) {
     return prefix + (session ? "account:" + session.username + ":" : "") + book.id;
   }
-
   function accountStatus(message) {
     get("account-state").textContent = session ? session.username + " · " + message : "访客模式 · 进度保存在当前浏览器";
     get("account-button").textContent = session ? "重新登录" : "登录";
     get("logout-button").hidden = !session;
   }
-
-  async function request(path, method = "GET", body, token = session?.token) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch(apiBase + path, {
-        method, headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: "Bearer " + token } : {}) },
-        body: body ? JSON.stringify(body) : undefined, signal: controller.signal
-      });
-      const value = await response.json();
-      if (!response.ok) throw Object.assign(new Error(value.error || "同步失败"), { status: response.status, state: value.state });
-      return value;
-    } finally {
-      clearTimeout(timeout);
-    }
+  async function request(path, method = "GET", body, token = session == null ? void 0 : session.token) {
+    const response = await fetchWithTimeout(apiBase + path, {
+      method,
+      headers: __spreadValues(__spreadValues({}, body ? { "Content-Type": "application/json" } : {}), token ? { Authorization: "Bearer " + token } : {}),
+      body: body ? JSON.stringify(body) : void 0
+    }, 15e3);
+    const value = await response.json();
+    if (!response.ok) throw Object.assign(new Error(value.error || "同步失败"), { status: response.status, state: value.state });
+    return value;
   }
-
   function cleanState(book, saved) {
     return {
-      generation: Number.isInteger(saved?.generation) ? saved.generation : 0,
-      position: book.questionById.has(saved?.position) ? saved.position : book.questions[0].id,
-      answers: answerEntries(book, saved?.answers), drafts: answerEntries(book, saved?.drafts, true),
-      dirty: Boolean(saved?.dirty)
+      generation: Number.isInteger(saved == null ? void 0 : saved.generation) ? saved.generation : 0,
+      position: book.questionById.has(saved == null ? void 0 : saved.position) ? saved.position : book.questions[0].id,
+      answers: answerEntries(book, saved == null ? void 0 : saved.answers),
+      drafts: answerEntries(book, saved == null ? void 0 : saved.drafts, true),
+      dirty: Boolean(saved == null ? void 0 : saved.dirty)
     };
   }
-
   function cacheState(book, state) {
-    try { localStorage.setItem(storageKey(book), JSON.stringify(state)); }
-    catch { reportStorageIssue(); }
+    try {
+      localStorage.setItem(storageKey(book), JSON.stringify(state));
+    } catch (e) {
+      reportStorageIssue();
+    }
   }
-
   function replaceState(book, state) {
     const target = progressByBook.get(book.id);
     if (session && Number.isInteger(state.generation) && state.generation < target.generation) return;
@@ -130,26 +178,26 @@
     for (const id of Object.keys(target.answers)) delete target.drafts[id];
     cacheState(book, target);
   }
-
   function refreshPractice() {
     updateShelf();
     if (activeBook) {
       buildOverview();
-      if (wrongOnly && !visibleQuestions().some(q => q.id === progress.position) && visibleQuestions().length) progress.position = visibleQuestions()[0].id;
+      if (wrongOnly && !visibleQuestions().some((q) => q.id === progress.position) && visibleQuestions().length) progress.position = visibleQuestions()[0].id;
       renderQuestion();
     }
   }
-
   function queueSync() {
     if (!session || resetting) return;
     clearTimeout(syncTimer);
     accountStatus("正在保存…");
     syncTimer = setTimeout(() => synchronize(), 350);
   }
-
   async function synchronize() {
     if (!session || resetting) return;
-    if (syncPromise) { await syncPromise; return synchronize(); }
+    if (syncPromise) {
+      await syncPromise;
+      return synchronize();
+    }
     const epoch = accountEpoch;
     syncPromise = (async () => {
       for (const book of bookList) {
@@ -162,7 +210,7 @@
           if (epoch !== accountEpoch || state.generation !== generation) return;
           if ((revisions.get(book.id) || 0) === revision) replaceState(book, result.state);
           else {
-            state.answers = Object.assign(Object.create(null), state.answers, result.state.answers);
+            state.answers = Object.assign(/* @__PURE__ */ Object.create(null), state.answers, result.state.answers);
             for (const id of Object.keys(state.answers)) delete state.drafts[id];
             cacheState(book, state);
           }
@@ -180,12 +228,15 @@
       }
       if (epoch !== accountEpoch) return;
       refreshPractice();
-      if (bookList.some(book => progressByBook.get(book.id).dirty)) queueSync();
+      if (bookList.some((book) => progressByBook.get(book.id).dirty)) queueSync();
       else accountStatus("已同步到云端");
     })();
-    try { await syncPromise; } finally { syncPromise = null; }
+    try {
+      await syncPromise;
+    } finally {
+      syncPromise = null;
+    }
   }
-
   async function pullProgress() {
     const epoch = accountEpoch;
     if (!session) return;
@@ -196,7 +247,7 @@
         const remote = cleanState(book, result.books[book.id]);
         const local = progressByBook.get(book.id);
         if (local.dirty && local.generation === remote.generation) {
-          local.answers = Object.assign(Object.create(null), local.answers, remote.answers);
+          local.answers = Object.assign(/* @__PURE__ */ Object.create(null), local.answers, remote.answers);
           for (const id of Object.keys(local.answers)) delete local.drafts[id];
           cacheState(book, local);
         } else replaceState(book, remote);
@@ -208,28 +259,24 @@
       if (epoch === accountEpoch) accountStatus(error.status === 401 ? "登录已过期，请重新登录" : "暂未连上服务器，进度已缓存在本机，联网后重试");
     }
   }
-
   function visibleQuestions() {
     if (!activeBook) return [];
-    return wrongOnly ? activeBook.questions.filter(q => progress.answers[q.id] && progress.answers[q.id] !== q.key) : activeBook.questions;
+    return wrongOnly ? activeBook.questions.filter((q) => progress.answers[q.id] && progress.answers[q.id] !== q.key) : activeBook.questions;
   }
-
   function toggleWrong(value = !wrongOnly) {
     wrongOnly = value;
     const questions = visibleQuestions();
-    if (questions.length && !questions.some(q => q.id === progress.position)) {
+    if (questions.length && !questions.some((q) => q.id === progress.position)) {
       progress.position = questions[0].id;
       persist();
     }
     buildOverview();
     renderQuestion();
   }
-
   function reportStorageIssue() {
     storageUnavailable = true;
     get("storage-status").hidden = false;
   }
-
   function readStorage(key) {
     try {
       const value = localStorage.getItem(key);
@@ -239,52 +286,43 @@
       return null;
     }
   }
-
   function validChoice(question, value) {
-    return typeof value === "string" && value.length > 0 &&
-      [...value].every((letter) => letters.slice(0, question.options.length).includes(letter)) &&
-      value === [...new Set(value)].sort().join("") &&
-      (question.kind === "multi" || value.length === 1);
+    return typeof value === "string" && value.length > 0 && [...value].every((letter) => letters.slice(0, question.options.length).includes(letter)) && value === [...new Set(value)].sort().join("") && (question.kind === "multi" || value.length === 1);
   }
-
   function answerEntries(book, saved, isDraft = false) {
-    const result = Object.create(null);
+    const result = /* @__PURE__ */ Object.create(null);
     for (const question of book.questions) {
-      const value = saved?.[question.id];
+      const value = saved == null ? void 0 : saved[question.id];
       if ((!isDraft || question.kind === "multi") && validChoice(question, value)) result[question.id] = value;
     }
     return result;
   }
-
   function loadProgress(book) {
     const stored = readStorage(storageKey(book));
     const migrated = !session && !stored && book.id === "research-methods" ? readStorage(legacyKey) : null;
     const saved = stored || migrated;
     return cleanState(book, saved);
   }
-
   function persist() {
     try {
       const key = storageKey(activeBook);
-      // Preserve answers recorded in another tab while this book was open.
       const saved = readStorage(key);
       if (saved && (saved.generation || 0) > progress.generation) {
         replaceState(activeBook, saved);
         refreshPractice();
         return;
       }
-      const existing = answerEntries(activeBook, saved?.answers);
+      const existing = answerEntries(activeBook, saved == null ? void 0 : saved.answers);
       for (const id of Object.keys(existing)) delete progress.drafts[id];
-      progress.answers = Object.assign(Object.create(null), progress.answers, existing);
+      progress.answers = Object.assign(/* @__PURE__ */ Object.create(null), progress.answers, existing);
       progress.dirty = Boolean(session);
       revisions.set(activeBook.id, (revisions.get(activeBook.id) || 0) + 1);
       localStorage.setItem(key, JSON.stringify(progress));
-    } catch {
+    } catch (e) {
       reportStorageIssue();
     }
     queueSync();
   }
-
   function buildShelf() {
     for (const book of bookList) {
       progressByBook.set(book.id, loadProgress(book));
@@ -292,7 +330,6 @@
       option.value = book.id;
       option.textContent = book.title;
       bookSelect.append(option);
-
       const card = document.createElement("button");
       card.type = "button";
       card.className = "book-card";
@@ -317,18 +354,16 @@
       cardStats.set(book.id, { detail, action, meter });
     }
   }
-
   function updateShelf() {
     for (const book of bookList) {
       const { detail, action, meter } = cardStats.get(book.id);
       const count = Object.keys(progressByBook.get(book.id).answers).length;
-      const wrong = book.questions.filter(q => progressByBook.get(book.id).answers[q.id] && progressByBook.get(book.id).answers[q.id] !== q.key).length;
+      const wrong = book.questions.filter((q) => progressByBook.get(book.id).answers[q.id] && progressByBook.get(book.id).answers[q.id] !== q.key).length;
       detail.textContent = "已答 " + count + " / " + book.questions.length + " 题 · 错题 " + wrong;
       action.textContent = count === book.questions.length ? "查看答题记录" : count ? "继续练习" : "开始练习";
       meter.value = count;
     }
   }
-
   function setPracticeVisible(visible) {
     get("shelf").hidden = visible;
     get("book-bar").hidden = !visible;
@@ -337,11 +372,9 @@
     overview.hidden = !visible;
     get("practice-tools").hidden = !visible;
   }
-
   function closeOverview() {
     if (mapDialog.open) mapDialog.close();
   }
-
   function showShelf(focus = false) {
     closeOverview();
     activeBook = null;
@@ -352,7 +385,6 @@
     window.scrollTo(0, 0);
     if (focus) get("shelf-title").focus({ preventScroll: true });
   }
-
   function openBook(id) {
     if (!books.has(id)) return;
     closeOverview();
@@ -369,11 +401,10 @@
     questionText.focus({ preventScroll: true });
     if (!compact.matches) showActiveNumber();
   }
-
   function buildOverview() {
     mapButtons.clear();
-    mapBody.replaceChildren();
-    get("source-note-list").replaceChildren();
+    replaceChildren(mapBody);
+    replaceChildren(get("source-note-list"));
     for (const chapter of activeBook.chapters) {
       const chapterSection = document.createElement("section");
       chapterSection.className = "chapter-group";
@@ -414,7 +445,6 @@
     sourceNotes.open = false;
     get("progress").max = activeBook.questions.length;
   }
-
   function updateOverview() {
     let count = 0;
     for (const question of activeBook.questions) {
@@ -433,15 +463,13 @@
       }
       if (current) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
-      button.setAttribute("aria-label", question.chapterLabel + " " + typeName[question.kind] +
-        "第" + question.number + "题，" + status + (current ? "，当前题" : ""));
+      button.setAttribute("aria-label", question.chapterLabel + " " + typeName[question.kind] + "第" + question.number + "题，" + status + (current ? "，当前题" : ""));
       button.title = typeName[question.kind] + "第" + question.number + "题 · " + status;
     }
     get("map-count").textContent = "已答 " + count + " / " + activeBook.questions.length;
     get("header-count").textContent = count + " / " + activeBook.questions.length;
     get("progress").value = count;
   }
-
   function choiceButtons(question) {
     const buttons = question.options.map((text, index) => {
       const letter = letters[index];
@@ -460,9 +488,8 @@
       button.append(mark, label, state);
       return button;
     });
-    choices.replaceChildren(...buttons);
+    replaceChildren(choices, ...buttons);
   }
-
   function setImages(id, source, alt) {
     const container = get(id);
     const files = source ? [].concat(source) : [];
@@ -473,12 +500,27 @@
       button.className = "image-zoom";
       const image = document.createElement("img");
       image.className = "image-evidence";
+      image.loading = "lazy";
+      image.decoding = "async";
       image.src = file;
       image.alt = files.length > 1 ? alt + "第 " + (index + 1) + " 部分" : alt;
       const caption = document.createElement("span");
       caption.textContent = "放大查看";
+      image.addEventListener("error", () => {
+        button.dataset.loadError = "true";
+        caption.textContent = "图片未能加载，点此重试";
+      });
+      image.addEventListener("load", () => {
+        delete button.dataset.loadError;
+        caption.textContent = "放大查看";
+      });
       button.append(image, caption);
       button.addEventListener("click", () => {
+        if (button.dataset.loadError) {
+          caption.textContent = "正在重试…";
+          image.src = file.startsWith("data:") ? file : file + "?retry=" + Date.now();
+          return;
+        }
         const dialog = get("scan-dialog");
         const target = get("scan-image");
         target.src = file;
@@ -490,14 +532,12 @@
       });
       return button;
     });
-    container.replaceChildren(...images);
+    replaceChildren(container, ...images);
     container.hidden = !images.length;
   }
-
   function currentQuestion() {
     return activeBook.questionById.get(progress.position);
   }
-
   function showAnswerState() {
     const question = currentQuestion();
     const submitted = progress.answers[question.id] || "";
@@ -547,12 +587,11 @@
     }
     setImages("explanation-image", submitted && question.explanationImage, "本题原书解析截图");
   }
-
   function renderQuestion() {
     const visible = visibleQuestions();
     get("question-card").hidden = wrongOnly && !visible.length;
     get("empty-wrong").hidden = !wrongOnly || Boolean(visible.length);
-    const wrong = activeBook.questions.filter(q => progress.answers[q.id] && progress.answers[q.id] !== q.key).length;
+    const wrong = activeBook.questions.filter((q) => progress.answers[q.id] && progress.answers[q.id] !== q.key).length;
     get("wrong-toggle").textContent = wrongOnly ? "查看全部题目" : "错题本（" + wrong + "）";
     get("wrong-toggle").setAttribute("aria-pressed", String(wrongOnly));
     updateOverview();
@@ -572,7 +611,6 @@
     get("next").disabled = viewIndex === visible.length - 1;
     updateOverview();
   }
-
   function showActiveNumber(focus = false) {
     if (!progress) return;
     const button = mapButtons.get(progress.position);
@@ -584,7 +622,6 @@
     }
     if (focus) button.focus({ preventScroll: true });
   }
-
   function moveTo(index) {
     const question = activeBook.questions[index];
     if (!question) return;
@@ -596,7 +633,6 @@
     questionText.focus({ preventScroll: true });
     if (!compact.matches) showActiveNumber();
   }
-
   function submit(letterSet) {
     const question = currentQuestion();
     if (!letterSet || progress.answers[question.id]) return;
@@ -611,7 +647,6 @@
       feedback.scrollIntoView({ block: "start", behavior: "auto" });
     }
   }
-
   function syncOverviewSurface() {
     if (compact.matches) {
       mapDialog.append(map);
@@ -623,7 +658,6 @@
       showActiveNumber();
     }
   }
-
   choices.addEventListener("click", (event) => {
     const choice = event.target.closest(".choice");
     const question = currentQuestion();
@@ -656,18 +690,20 @@
   });
   get("close-map").addEventListener("click", closeOverview);
   get("close-scan").addEventListener("click", () => get("scan-dialog").close());
-  compact.addEventListener("change", syncOverviewSurface);
-
+  if (compact.addEventListener) compact.addEventListener("change", syncOverviewSurface);
+  else compact.addListener(syncOverviewSurface);
   window.addEventListener("storage", (event) => {
-    if (event.key === sessionKey) { location.reload(); return; }
-    const book = bookList.find(book => storageKey(book) === event.key);
+    if (event.key === sessionKey) {
+      location.reload();
+      return;
+    }
+    const book = bookList.find((book2) => storageKey(book2) === event.key);
     if (!book) return;
     const reloaded = loadProgress(book);
     replaceState(book, reloaded);
     refreshPractice();
     if (reloaded.dirty) queueSync();
   });
-
   get("wrong-toggle").addEventListener("click", () => toggleWrong());
   get("return-all").addEventListener("click", () => toggleWrong(false));
   get("reset-book").addEventListener("click", async () => {
@@ -692,21 +728,20 @@
       wrongOnly = false;
       refreshPractice();
       accountStatus("本书进度已清空，已同步到云端");
-    } catch {
+    } catch (e) {
       accountStatus("未能清空云端进度，请联网后重试");
     } finally {
       resetting = false;
       get("reset-book").disabled = false;
-      if (bookList.some(book => progressByBook.get(book.id).dirty)) queueSync();
+      if (bookList.some((book2) => progressByBook.get(book2.id).dirty)) queueSync();
     }
   });
-
   get("account-button").addEventListener("click", () => {
     get("login-error").hidden = true;
     get("login-dialog").showModal();
   });
   get("cancel-login").addEventListener("click", () => get("login-dialog").close());
-  get("login-form").addEventListener("submit", async event => {
+  get("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     get("login-submit").disabled = true;
     get("login-error").hidden = true;
@@ -715,7 +750,11 @@
       if (session) await synchronize();
       accountEpoch++;
       session = result;
-      try { localStorage.setItem(sessionKey, JSON.stringify(session)); } catch { reportStorageIssue(); }
+      try {
+        localStorage.setItem(sessionKey, JSON.stringify(session));
+      } catch (e) {
+        reportStorageIssue();
+      }
       for (const book of bookList) progressByBook.set(book.id, loadProgress(book));
       get("login-password").value = "";
       get("login-dialog").close();
@@ -725,27 +764,37 @@
     } catch (error) {
       get("login-error").textContent = error.status ? error.message : "暂时无法连接服务器，请稍后重试。";
       get("login-error").hidden = false;
-    } finally { get("login-submit").disabled = false; }
+    } finally {
+      get("login-submit").disabled = false;
+    }
   });
   get("logout-button").addEventListener("click", async () => {
     get("logout-button").disabled = true;
     try {
       await synchronize();
-      await request("/logout", "POST", {}).catch(() => {});
+      await request("/logout", "POST", {}).catch(() => {
+      });
       accountEpoch++;
       session = null;
-      try { localStorage.removeItem(sessionKey); } catch { reportStorageIssue(); }
+      try {
+        localStorage.removeItem(sessionKey);
+      } catch (e) {
+        reportStorageIssue();
+      }
       for (const book of bookList) progressByBook.set(book.id, loadProgress(book));
       showShelf();
       accountStatus("");
-    } finally { get("logout-button").disabled = false; }
+    } finally {
+      get("logout-button").disabled = false;
+    }
   });
   window.addEventListener("online", () => pullProgress());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && session && !resetting && !syncPromise) pullProgress();
   });
-  setInterval(() => { if (session && !resetting && !syncPromise) pullProgress(); }, 30000);
-
+  setInterval(() => {
+    if (session && !resetting && !syncPromise) pullProgress();
+  }, 3e4);
   buildShelf();
   get("question-card").hidden = false;
   map.hidden = false;
@@ -753,5 +802,9 @@
   syncOverviewSurface();
   showShelf();
   accountStatus(session ? "正在读取云端进度…" : "");
+  if (window.PracticeStartup) window.PracticeStartup.ready();
   if (session) pullProgress();
-})();
+})().catch((error) => {
+  console.error("Practice startup failed", error);
+  if (window.PracticeStartup) window.PracticeStartup.fail();
+});
