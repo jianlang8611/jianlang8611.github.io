@@ -59,7 +59,7 @@ var __spreadValues = (a, b) => {
     if (!response.ok) throw new Error("题目暂时未能加载");
     bookList = await response.json();
   }
-  if (!Array.isArray(bookList) || bookList.length !== 3 || bookList.some((book) => {
+  if (!Array.isArray(bookList) || !bookList.length || bookList.some((book) => {
     var _a;
     return !((_a = book.groups) == null ? void 0 : _a.length);
   })) {
@@ -128,6 +128,7 @@ var __spreadValues = (a, b) => {
   let activeBook = null;
   let progress = null;
   let wrongOnly = false;
+  let revealedRecall = null;
   const apiBase = "https://psych-api.47-77-191-166.sslip.io/api";
   const sessionKey = "psych-practice-session-v1";
   let session = readStorage(sessionKey);
@@ -137,6 +138,7 @@ var __spreadValues = (a, b) => {
   let resetting = false;
   let syncTimer;
   const revisions = /* @__PURE__ */ new Map();
+  const isRecall = (book) => (book == null ? void 0 : book.mode) === "recall";
   function storageKey(book) {
     return prefix + (session ? "account:" + session.username + ":" : "") + book.id;
   }
@@ -156,13 +158,18 @@ var __spreadValues = (a, b) => {
     return value;
   }
   function cleanState(book, saved) {
-    return {
+    const state = {
       generation: Number.isInteger(saved == null ? void 0 : saved.generation) ? saved.generation : 0,
       position: book.questionById.has(saved == null ? void 0 : saved.position) ? saved.position : book.questions[0].id,
       answers: answerEntries(book, saved == null ? void 0 : saved.answers),
       drafts: answerEntries(book, saved == null ? void 0 : saved.drafts, true),
       dirty: Boolean(saved == null ? void 0 : saved.dirty)
     };
+    if (isRecall(book)) {
+      state.recallUpdates = answerEntries(book, saved == null ? void 0 : saved.recallUpdates);
+      Object.assign(state.answers, state.recallUpdates);
+    }
+    return state;
   }
   function cacheState(book, state) {
     try {
@@ -205,11 +212,19 @@ var __spreadValues = (a, b) => {
         if (!state.dirty || epoch !== accountEpoch) continue;
         const revision = revisions.get(book.id) || 0;
         const generation = state.generation;
+        const updates = isRecall(book) ? __spreadValues({}, state.recallUpdates) : null;
+        const payload = updates ? { generation, position: state.position, answers: updates } : state;
         try {
-          const result = await request("/progress/" + book.id, "POST", state);
+          const result = await request("/progress/" + book.id, "POST", payload);
           if (epoch !== accountEpoch || state.generation !== generation) return;
           if ((revisions.get(book.id) || 0) === revision) replaceState(book, result.state);
-          else {
+          else if (updates) {
+            for (const id of Object.keys(updates)) {
+              if (state.recallUpdates[id] === updates[id]) delete state.recallUpdates[id];
+            }
+            state.answers = Object.assign(/* @__PURE__ */ Object.create(null), result.state.answers, state.recallUpdates);
+            cacheState(book, state);
+          } else {
             state.answers = Object.assign(/* @__PURE__ */ Object.create(null), state.answers, result.state.answers);
             for (const id of Object.keys(state.answers)) delete state.drafts[id];
             cacheState(book, state);
@@ -242,12 +257,12 @@ var __spreadValues = (a, b) => {
     if (!session) return;
     try {
       const result = await request("/progress");
-      if (epoch !== accountEpoch || resetting) return;
+      if (epoch !== accountEpoch || resetting || syncPromise) return;
       for (const book of bookList) {
         const remote = cleanState(book, result.books[book.id]);
         const local = progressByBook.get(book.id);
         if (local.dirty && local.generation === remote.generation) {
-          local.answers = Object.assign(/* @__PURE__ */ Object.create(null), local.answers, remote.answers);
+          local.answers = isRecall(book) ? Object.assign(/* @__PURE__ */ Object.create(null), remote.answers, local.recallUpdates) : Object.assign(/* @__PURE__ */ Object.create(null), local.answers, remote.answers);
           for (const id of Object.keys(local.answers)) delete local.drafts[id];
           cacheState(book, local);
         } else replaceState(book, remote);
@@ -265,6 +280,7 @@ var __spreadValues = (a, b) => {
   }
   function toggleWrong(value = !wrongOnly) {
     wrongOnly = value;
+    revealedRecall = null;
     const questions = visibleQuestions();
     if (questions.length && !questions.some((q) => q.id === progress.position)) {
       progress.position = questions[0].id;
@@ -303,24 +319,27 @@ var __spreadValues = (a, b) => {
     const saved = stored || migrated;
     return cleanState(book, saved);
   }
-  function persist() {
-    try {
-      const key = storageKey(activeBook);
-      const saved = readStorage(key);
-      if (saved && (saved.generation || 0) > progress.generation) {
-        replaceState(activeBook, saved);
-        refreshPractice();
-        return;
-      }
-      const existing = answerEntries(activeBook, saved == null ? void 0 : saved.answers);
+  function persist(recallAnswer) {
+    const key = storageKey(activeBook);
+    const saved = readStorage(key);
+    if (saved && (saved.generation || 0) > progress.generation) {
+      revealedRecall = null;
+      replaceState(activeBook, saved);
+      refreshPractice();
+      return;
+    }
+    const existing = answerEntries(activeBook, saved == null ? void 0 : saved.answers);
+    if (isRecall(activeBook)) {
+      const updates = Object.assign(answerEntries(activeBook, saved == null ? void 0 : saved.recallUpdates), progress.recallUpdates, recallAnswer);
+      progress.answers = Object.assign(/* @__PURE__ */ Object.create(null), progress.answers, existing, updates);
+      progress.recallUpdates = session ? updates : /* @__PURE__ */ Object.create(null);
+    } else {
       for (const id of Object.keys(existing)) delete progress.drafts[id];
       progress.answers = Object.assign(/* @__PURE__ */ Object.create(null), progress.answers, existing);
-      progress.dirty = Boolean(session);
-      revisions.set(activeBook.id, (revisions.get(activeBook.id) || 0) + 1);
-      localStorage.setItem(key, JSON.stringify(progress));
-    } catch (e) {
-      reportStorageIssue();
     }
+    progress.dirty = Boolean(session);
+    revisions.set(activeBook.id, (revisions.get(activeBook.id) || 0) + 1);
+    cacheState(activeBook, progress);
     queueSync();
   }
   function buildShelf() {
@@ -359,8 +378,13 @@ var __spreadValues = (a, b) => {
       const { detail, action, meter } = cardStats.get(book.id);
       const count = Object.keys(progressByBook.get(book.id).answers).length;
       const wrong = book.questions.filter((q) => progressByBook.get(book.id).answers[q.id] && progressByBook.get(book.id).answers[q.id] !== q.key).length;
-      detail.textContent = "已答 " + count + " / " + book.questions.length + " 题 · 错题 " + wrong;
-      action.textContent = count === book.questions.length ? "查看答题记录" : count ? "继续练习" : "开始练习";
+      if (isRecall(book)) {
+        detail.textContent = "已背 " + count + " / " + book.questions.length + " 个 · 待复习 " + wrong;
+        action.textContent = count ? "继续背诵" : "开始背诵";
+      } else {
+        detail.textContent = "已答 " + count + " / " + book.questions.length + " 题 · 错题 " + wrong;
+        action.textContent = count === book.questions.length ? "查看答题记录" : count ? "继续练习" : "开始练习";
+      }
       meter.value = count;
     }
   }
@@ -390,6 +414,7 @@ var __spreadValues = (a, b) => {
     closeOverview();
     activeBook = books.get(id);
     wrongOnly = false;
+    revealedRecall = null;
     progress = progressByBook.get(id);
     get("active-book").textContent = activeBook.title;
     document.title = activeBook.title + " · 心理学刷题";
@@ -402,6 +427,7 @@ var __spreadValues = (a, b) => {
     if (!compact.matches) showActiveNumber();
   }
   function buildOverview() {
+    const recall = isRecall(activeBook);
     mapButtons.clear();
     replaceChildren(mapBody);
     replaceChildren(get("source-note-list"));
@@ -425,14 +451,14 @@ var __spreadValues = (a, b) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "number";
-          button.textContent = question.number;
+          button.textContent = recall ? question.index + 1 : question.number;
           button.addEventListener("click", () => moveTo(question.index));
           grid.append(button);
           mapButtons.set(question.id, button);
         }
-        chapterSection.append(grid);
+        if (grid.childNodes.length) chapterSection.append(grid);
       }
-      mapBody.append(chapterSection);
+      if (chapterSection.querySelector(".number-grid")) mapBody.append(chapterSection);
     }
     mapBody.scrollTop = 0;
     for (const note of activeBook.notes) {
@@ -446,6 +472,7 @@ var __spreadValues = (a, b) => {
     get("progress").max = activeBook.questions.length;
   }
   function updateOverview() {
+    const recall = isRecall(activeBook);
     let count = 0;
     for (const question of activeBook.questions) {
       const button = mapButtons.get(question.id);
@@ -453,20 +480,21 @@ var __spreadValues = (a, b) => {
       const current = question.id === progress.position;
       if (selection) count++;
       if (!button) continue;
-      let status = "未答";
+      let status = recall ? "未背" : "未答";
       if (selection) {
         const correct = selection === question.key;
         button.dataset.status = correct ? "correct" : "wrong";
-        status = correct ? "答对" : "答错";
+        status = recall ? correct ? "记得" : "不记得" : correct ? "答对" : "答错";
       } else {
         delete button.dataset.status;
       }
       if (current) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
-      button.setAttribute("aria-label", question.chapterLabel + " " + typeName[question.kind] + "第" + question.number + "题，" + status + (current ? "，当前题" : ""));
-      button.title = typeName[question.kind] + "第" + question.number + "题 · " + status;
+      const label = recall ? question.stem : typeName[question.kind] + "第" + question.number + "题";
+      button.setAttribute("aria-label", question.chapterLabel + " " + label + "，" + status + (current ? recall ? "，当前" : "，当前题" : ""));
+      button.title = label + " · " + status;
     }
-    get("map-count").textContent = "已答 " + count + " / " + activeBook.questions.length;
+    get("map-count").textContent = (recall ? "已背 " : "已答 ") + count + " / " + activeBook.questions.length;
     get("header-count").textContent = count + " / " + activeBook.questions.length;
     get("progress").value = count;
   }
@@ -588,28 +616,50 @@ var __spreadValues = (a, b) => {
     setImages("explanation-image", submitted && question.explanationImage, "本题原书解析截图");
   }
   function renderQuestion() {
+    const recall = isRecall(activeBook);
     const visible = visibleQuestions();
     get("question-card").hidden = wrongOnly && !visible.length;
+    get("question-card").classList.toggle("recall-card", recall);
     get("empty-wrong").hidden = !wrongOnly || Boolean(visible.length);
     const wrong = activeBook.questions.filter((q) => progress.answers[q.id] && progress.answers[q.id] !== q.key).length;
-    get("wrong-toggle").textContent = wrongOnly ? "查看全部题目" : "错题本（" + wrong + "）";
+    const notebook = recall ? "背诵错题本" : "错题本";
+    get("wrong-toggle").textContent = wrongOnly ? recall ? "查看全部概念" : "查看全部题目" : notebook + "（" + wrong + "）";
     get("wrong-toggle").setAttribute("aria-pressed", String(wrongOnly));
+    get("empty-wrong-title").textContent = recall ? "没有待复习的概念" : "这本书还没有错题";
+    get("empty-wrong-message").textContent = recall ? "选择「不记得」的概念会收在这里。" : "答错的题会自动收集到这里。";
+    get("return-all").textContent = recall ? "继续背诵" : "继续刷题";
+    get("overview-label").textContent = get("map-title").textContent = recall ? "概念总览" : "题目总览";
+    get("legend-new").textContent = recall ? "未背" : "未答";
+    get("legend-correct").textContent = recall ? "记得" : "答对";
+    get("legend-wrong").textContent = recall ? "不记得" : "答错";
+    get("previous").textContent = recall ? "上一张" : "上一题";
+    get("next").textContent = recall ? "下一张" : "下一题";
     updateOverview();
     if (!visible.length) return;
     const question = currentQuestion();
     get("chapter-name").textContent = question.chapterLabel;
-    get("question-type").textContent = typeName[question.kind] + "题";
-    get("question-number").textContent = "原书第 " + question.number + " 题";
+    get("question-type").textContent = recall ? wrongOnly ? "复习" : "概念回忆" : typeName[question.kind] + "题";
+    get("question-number").textContent = recall ? question.cue || "" : "原书第 " + question.number + " 题";
     const viewIndex = visible.indexOf(question);
-    get("position").textContent = (wrongOnly ? "错题 " : "第 ") + (viewIndex + 1) + " / " + visible.length + " 题";
+    get("position").textContent = (wrongOnly ? recall ? "复习 " : "错题 " : "第 ") + (viewIndex + 1) + " / " + visible.length + (recall ? " 个" : " 题");
     questionText.textContent = question.stem;
     setImages("question-image", question.questionImage, "本题插图");
     get("announcement").textContent = "";
-    choiceButtons(question);
-    showAnswerState();
+    choices.hidden = recall;
+    get("recall-controls").hidden = !recall;
+    if (recall) {
+      const revealed = revealedRecall === question.id && progress.answers[question.id] === "B";
+      get("submission").hidden = feedback.hidden = true;
+      get("recall-knowledge").hidden = !revealed;
+      get("recall-knowledge-text").textContent = revealed ? question.explanation : "";
+      get("recall-forget").setAttribute("aria-expanded", String(revealed));
+      get("recall-empty-status").hidden = wrongOnly || viewIndex !== visible.length - 1 || progress.answers[question.id] !== "A";
+    } else {
+      choiceButtons(question);
+      showAnswerState();
+    }
     get("previous").disabled = viewIndex === 0;
     get("next").disabled = viewIndex === visible.length - 1;
-    updateOverview();
   }
   function showActiveNumber(focus = false) {
     if (!progress) return;
@@ -622,16 +672,40 @@ var __spreadValues = (a, b) => {
     }
     if (focus) button.focus({ preventScroll: true });
   }
-  function moveTo(index) {
+  function moveTo(index, recallAnswer) {
     const question = activeBook.questions[index];
     if (!question) return;
     closeOverview();
+    revealedRecall = null;
     progress.position = question.id;
-    persist();
+    persist(recallAnswer);
     renderQuestion();
     window.scrollTo(0, 0);
     questionText.focus({ preventScroll: true });
     if (!compact.matches) showActiveNumber();
+  }
+  function gradeRecall(remembered) {
+    if (!isRecall(activeBook)) return;
+    const question = currentQuestion();
+    const visible = visibleQuestions();
+    const index = visible.indexOf(question);
+    if (index < 0) return;
+    const result = { [question.id]: remembered ? "A" : "B" };
+    const next = visible[index + 1] || wrongOnly && visible[index - 1];
+    if (remembered && next) {
+      moveTo(next.index, result);
+    } else {
+      revealedRecall = remembered ? null : question.id;
+      persist(result);
+      renderQuestion();
+      if (wrongOnly && remembered) get("return-all").focus();
+    }
+    if (remembered && wrongOnly) {
+      buildOverview();
+      updateOverview();
+    }
+    updateShelf();
+    get("announcement").textContent = remembered ? "已标记记得。" : "已加入背诵错题本，知识要点已展开。";
   }
   function submit(letterSet) {
     const question = currentQuestion();
@@ -675,6 +749,8 @@ var __spreadValues = (a, b) => {
     }
   });
   get("submit-answer").addEventListener("click", () => submit(progress.drafts[progress.position]));
+  get("recall-remember").addEventListener("click", () => gradeRecall(true));
+  get("recall-forget").addEventListener("click", () => gradeRecall(false));
   function stepQuestion(delta) {
     const visible = visibleQuestions();
     const next = visible[visible.indexOf(currentQuestion()) + delta];
@@ -708,7 +784,9 @@ var __spreadValues = (a, b) => {
   get("return-all").addEventListener("click", () => toggleWrong(false));
   get("reset-book").addEventListener("click", async () => {
     const book = activeBook;
-    if (!book || !confirm("清空《" + book.title + "》的全部答题进度和错题？其他书册不会受影响。")) return;
+    if (!book) return;
+    const progressLabel = isRecall(book) ? "背诵进度和待复习记录" : "答题进度和错题";
+    if (!confirm("清空《" + book.title + "》的全部" + progressLabel + "？其他书册不会受影响。")) return;
     const epoch = accountEpoch;
     resetting = true;
     get("reset-book").disabled = true;
@@ -726,6 +804,7 @@ var __spreadValues = (a, b) => {
       if (epoch !== accountEpoch) return;
       replaceState(book, cleared);
       wrongOnly = false;
+      revealedRecall = null;
       refreshPractice();
       accountStatus("本书进度已清空，已同步到云端");
     } catch (e) {
