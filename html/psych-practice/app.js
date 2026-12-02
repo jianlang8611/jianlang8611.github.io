@@ -122,12 +122,15 @@ var __spreadValues = (a, b) => {
   const practice = get("practice");
   const compact = matchMedia("(max-width: 860px)");
   const cardStats = /* @__PURE__ */ new Map();
+  const notebookStats = /* @__PURE__ */ new Map();
   const mapButtons = /* @__PURE__ */ new Map();
   const progressByBook = /* @__PURE__ */ new Map();
   let storageUnavailable = false;
   let activeBook = null;
   let progress = null;
   let wrongOnly = false;
+  let reviewPosition = null;
+  let reviewDraft = "";
   let revealedRecall = null;
   const apiBase = "https://psych-api.47-77-191-166.sslip.io/api";
   const sessionKey = "psych-practice-session-v1";
@@ -168,7 +171,7 @@ var __spreadValues = (a, b) => {
     if (isRecall(book)) {
       state.recallUpdates = answerEntries(book, saved == null ? void 0 : saved.recallUpdates);
       Object.assign(state.answers, state.recallUpdates);
-    }
+    } else state.reviewed = reviewEntries(book, saved == null ? void 0 : saved.reviewed);
     return state;
   }
   function cacheState(book, state) {
@@ -186,10 +189,12 @@ var __spreadValues = (a, b) => {
     cacheState(book, target);
   }
   function refreshPractice() {
+    var _a;
     updateShelf();
     if (activeBook) {
       buildOverview();
-      if (wrongOnly && !visibleQuestions().some((q) => q.id === progress.position) && visibleQuestions().length) progress.position = visibleQuestions()[0].id;
+      const visible = visibleQuestions();
+      if (wrongOnly && !visible.some((q) => q.id === reviewPosition)) setReviewPosition((_a = visible[0]) == null ? void 0 : _a.id);
       renderQuestion();
     }
   }
@@ -226,6 +231,7 @@ var __spreadValues = (a, b) => {
             cacheState(book, state);
           } else {
             state.answers = Object.assign(/* @__PURE__ */ Object.create(null), state.answers, result.state.answers);
+            Object.assign(state.reviewed, reviewEntries(book, result.state.reviewed));
             for (const id of Object.keys(state.answers)) delete state.drafts[id];
             cacheState(book, state);
           }
@@ -263,6 +269,7 @@ var __spreadValues = (a, b) => {
         const local = progressByBook.get(book.id);
         if (local.dirty && local.generation === remote.generation) {
           local.answers = isRecall(book) ? Object.assign(/* @__PURE__ */ Object.create(null), remote.answers, local.recallUpdates) : Object.assign(/* @__PURE__ */ Object.create(null), local.answers, remote.answers);
+          if (!isRecall(book)) Object.assign(local.reviewed, remote.reviewed);
           for (const id of Object.keys(local.answers)) delete local.drafts[id];
           cacheState(book, local);
         } else replaceState(book, remote);
@@ -274,18 +281,25 @@ var __spreadValues = (a, b) => {
       if (epoch === accountEpoch) accountStatus(error.status === 401 ? "登录已过期，请重新登录" : "暂未连上服务器，进度已缓存在本机，联网后重试");
     }
   }
+  function isPending(question, state) {
+    var _a;
+    const answer = state.answers[question.id];
+    return Boolean(answer && answer !== question.key && !((_a = state.reviewed) == null ? void 0 : _a[question.id]));
+  }
+  function setReviewPosition(id) {
+    reviewPosition = id || null;
+    reviewDraft = "";
+    get("review-attempt").hidden = true;
+  }
   function visibleQuestions() {
     if (!activeBook) return [];
-    return wrongOnly ? activeBook.questions.filter((q) => progress.answers[q.id] && progress.answers[q.id] !== q.key) : activeBook.questions;
+    return wrongOnly ? activeBook.questions.filter((q) => isPending(q, progress)) : activeBook.questions;
   }
   function toggleWrong(value = !wrongOnly) {
+    var _a;
     wrongOnly = value;
     revealedRecall = null;
-    const questions = visibleQuestions();
-    if (questions.length && !questions.some((q) => q.id === progress.position)) {
-      progress.position = questions[0].id;
-      persist();
-    }
+    setReviewPosition(wrongOnly ? (_a = visibleQuestions()[0]) == null ? void 0 : _a.id : null);
     buildOverview();
     renderQuestion();
   }
@@ -313,6 +327,13 @@ var __spreadValues = (a, b) => {
     }
     return result;
   }
+  function reviewEntries(book, saved) {
+    const result = /* @__PURE__ */ Object.create(null);
+    for (const id of Object.keys(saved || {})) {
+      if (saved[id] === true && book.questionById.has(id)) result[id] = true;
+    }
+    return result;
+  }
   function loadProgress(book) {
     const stored = readStorage(storageKey(book));
     const migrated = !session && !stored && book.id === "research-methods" ? readStorage(legacyKey) : null;
@@ -336,6 +357,7 @@ var __spreadValues = (a, b) => {
     } else {
       for (const id of Object.keys(existing)) delete progress.drafts[id];
       progress.answers = Object.assign(/* @__PURE__ */ Object.create(null), progress.answers, existing);
+      Object.assign(progress.reviewed, reviewEntries(activeBook, saved == null ? void 0 : saved.reviewed));
     }
     progress.dirty = Boolean(session);
     revisions.set(activeBook.id, (revisions.get(activeBook.id) || 0) + 1);
@@ -371,22 +393,36 @@ var __spreadValues = (a, b) => {
       card.addEventListener("click", () => openBook(book.id));
       get("book-list").append(card);
       cardStats.set(book.id, { detail, action, meter });
+      if (!isRecall(book)) {
+        const review = document.createElement("button");
+        review.className = "secondary notebook-link";
+        review.type = "button";
+        review.addEventListener("click", () => openBook(book.id, true));
+        get("quiz-review-books").append(review);
+        notebookStats.set(book.id, review);
+      }
     }
   }
   function updateShelf() {
+    let quizWrong = 0;
     for (const book of bookList) {
       const { detail, action, meter } = cardStats.get(book.id);
-      const count = Object.keys(progressByBook.get(book.id).answers).length;
-      const wrong = book.questions.filter((q) => progressByBook.get(book.id).answers[q.id] && progressByBook.get(book.id).answers[q.id] !== q.key).length;
+      const state = progressByBook.get(book.id);
+      const count = Object.keys(state.answers).length;
+      const wrong = book.questions.filter((q) => isPending(q, state)).length;
       if (isRecall(book)) {
+        get("recall-notebook-count").textContent = wrong + " 个待复习";
         detail.textContent = "已背 " + count + " / " + book.questions.length + " 个 · 待复习 " + wrong;
         action.textContent = count ? "继续背诵" : "开始背诵";
       } else {
+        quizWrong += wrong;
+        notebookStats.get(book.id).textContent = book.title + " · " + wrong + " 道待复习";
         detail.textContent = "已答 " + count + " / " + book.questions.length + " 题 · 错题 " + wrong;
         action.textContent = count === book.questions.length ? "查看答题记录" : count ? "继续练习" : "开始练习";
       }
       meter.value = count;
     }
+    get("quiz-notebook-count").textContent = quizWrong + " 道待复习";
   }
   function setPracticeVisible(visible) {
     get("shelf").hidden = visible;
@@ -409,13 +445,15 @@ var __spreadValues = (a, b) => {
     window.scrollTo(0, 0);
     if (focus) get("shelf-title").focus({ preventScroll: true });
   }
-  function openBook(id) {
+  function openBook(id, startReview = false) {
+    var _a;
     if (!books.has(id)) return;
     closeOverview();
     activeBook = books.get(id);
-    wrongOnly = false;
+    wrongOnly = startReview;
     revealedRecall = null;
     progress = progressByBook.get(id);
+    setReviewPosition(startReview ? (_a = visibleQuestions()[0]) == null ? void 0 : _a.id : null);
     get("active-book").textContent = activeBook.title;
     document.title = activeBook.title + " · 心理学刷题";
     bookSelect.value = id;
@@ -423,7 +461,7 @@ var __spreadValues = (a, b) => {
     buildOverview();
     renderQuestion();
     window.scrollTo(0, 0);
-    questionText.focus({ preventScroll: true });
+    (visibleQuestions().length ? questionText : get("return-all")).focus({ preventScroll: true });
     if (!compact.matches) showActiveNumber();
   }
   function buildOverview() {
@@ -447,7 +485,7 @@ var __spreadValues = (a, b) => {
         const grid = document.createElement("div");
         grid.className = "number-grid";
         for (const question of section.questions) {
-          if (wrongOnly && (!progress.answers[question.id] || progress.answers[question.id] === question.key)) continue;
+          if (wrongOnly && !isPending(question, progress)) continue;
           const button = document.createElement("button");
           button.type = "button";
           button.className = "number";
@@ -477,7 +515,7 @@ var __spreadValues = (a, b) => {
     for (const question of activeBook.questions) {
       const button = mapButtons.get(question.id);
       const selection = progress.answers[question.id];
-      const current = question.id === progress.position;
+      const current = question.id === (wrongOnly ? reviewPosition : progress.position);
       if (selection) count++;
       if (!button) continue;
       let status = recall ? "未背" : "未答";
@@ -564,10 +602,22 @@ var __spreadValues = (a, b) => {
     container.hidden = !images.length;
   }
   function currentQuestion() {
-    return activeBook.questionById.get(progress.position);
+    return activeBook.questionById.get(wrongOnly ? reviewPosition : progress.position);
   }
   function showAnswerState() {
     const question = currentQuestion();
+    if (wrongOnly) {
+      for (const button of choices.children) {
+        const picked = reviewDraft.includes(button.dataset.letter);
+        button.dataset.tone = picked ? "selected" : "";
+        if (question.kind === "multi") button.setAttribute("aria-pressed", String(picked));
+      }
+      get("submission").hidden = question.kind !== "multi";
+      get("submit-answer").disabled = !reviewDraft;
+      get("selection-count").textContent = reviewDraft ? "已选 " + [...reviewDraft].join("、") : "选齐后提交";
+      feedback.hidden = true;
+      return;
+    }
     const submitted = progress.answers[question.id] || "";
     const draft = progress.drafts[question.id] || "";
     const multi = question.kind === "multi";
@@ -621,7 +671,7 @@ var __spreadValues = (a, b) => {
     get("question-card").hidden = wrongOnly && !visible.length;
     get("question-card").classList.toggle("recall-card", recall);
     get("empty-wrong").hidden = !wrongOnly || Boolean(visible.length);
-    const wrong = activeBook.questions.filter((q) => progress.answers[q.id] && progress.answers[q.id] !== q.key).length;
+    const wrong = activeBook.questions.filter((q) => isPending(q, progress)).length;
     const notebook = recall ? "背诵错题本" : "错题本";
     get("wrong-toggle").textContent = wrongOnly ? recall ? "查看全部概念" : "查看全部题目" : notebook + "（" + wrong + "）";
     get("wrong-toggle").setAttribute("aria-pressed", String(wrongOnly));
@@ -663,7 +713,7 @@ var __spreadValues = (a, b) => {
   }
   function showActiveNumber(focus = false) {
     if (!progress) return;
-    const button = mapButtons.get(progress.position);
+    const button = mapButtons.get(wrongOnly ? reviewPosition : progress.position);
     if (!button) return;
     const rect = button.getBoundingClientRect();
     const frame = mapBody.getBoundingClientRect();
@@ -677,8 +727,13 @@ var __spreadValues = (a, b) => {
     if (!question) return;
     closeOverview();
     revealedRecall = null;
-    progress.position = question.id;
-    persist(recallAnswer);
+    if (wrongOnly) {
+      setReviewPosition(question.id);
+      if (recallAnswer) persist(recallAnswer);
+    } else {
+      progress.position = question.id;
+      persist(recallAnswer);
+    }
     renderQuestion();
     window.scrollTo(0, 0);
     questionText.focus({ preventScroll: true });
@@ -709,7 +764,31 @@ var __spreadValues = (a, b) => {
   }
   function submit(letterSet) {
     const question = currentQuestion();
-    if (!letterSet || progress.answers[question.id]) return;
+    if (!letterSet || !question) return;
+    if (wrongOnly) {
+      if (letterSet !== question.key) {
+        reviewDraft = "";
+        get("review-attempt").hidden = false;
+        showAnswerState();
+        return;
+      }
+      const queue = visibleQuestions();
+      const index = queue.indexOf(question);
+      const next = queue[index + 1] || queue[index - 1];
+      progress.reviewed[question.id] = true;
+      persist();
+      buildOverview();
+      if (next) moveTo(next.index);
+      else {
+        setReviewPosition(null);
+        renderQuestion();
+        get("return-all").focus();
+      }
+      updateShelf();
+      get("announcement").textContent = "答对了，已移出错题本。";
+      return;
+    }
+    if (progress.answers[question.id]) return;
     progress.answers[question.id] = letterSet;
     delete progress.drafts[question.id];
     persist();
@@ -735,20 +814,25 @@ var __spreadValues = (a, b) => {
   choices.addEventListener("click", (event) => {
     const choice = event.target.closest(".choice");
     const question = currentQuestion();
-    if (!choice || progress.answers[question.id]) return;
+    if (!choice || !question || !wrongOnly && progress.answers[question.id]) return;
     const letter = choice.dataset.letter;
     if (question.kind === "single") {
       submit(letter);
     } else {
-      const prior = progress.drafts[question.id] || "";
+      const prior = wrongOnly ? reviewDraft : progress.drafts[question.id] || "";
       const picked = prior.includes(letter) ? prior.replace(letter, "") : [...prior, letter].sort().join("");
-      if (picked) progress.drafts[question.id] = picked;
-      else delete progress.drafts[question.id];
-      persist();
+      if (wrongOnly) {
+        reviewDraft = picked;
+        get("review-attempt").hidden = true;
+      } else {
+        if (picked) progress.drafts[question.id] = picked;
+        else delete progress.drafts[question.id];
+        persist();
+      }
       showAnswerState();
     }
   });
-  get("submit-answer").addEventListener("click", () => submit(progress.drafts[progress.position]));
+  get("submit-answer").addEventListener("click", () => submit(wrongOnly ? reviewDraft : progress.drafts[progress.position]));
   get("recall-remember").addEventListener("click", () => gradeRecall(true));
   get("recall-forget").addEventListener("click", () => gradeRecall(false));
   function stepQuestion(delta) {
@@ -759,6 +843,12 @@ var __spreadValues = (a, b) => {
   get("previous").addEventListener("click", () => stepQuestion(-1));
   get("next").addEventListener("click", () => stepQuestion(1));
   get("home-button").addEventListener("click", () => showShelf(true));
+  get("quiz-notebook").addEventListener("click", () => {
+    const section = get("quiz-review-books");
+    section.hidden = !section.hidden;
+    get("quiz-notebook").setAttribute("aria-expanded", String(!section.hidden));
+  });
+  get("recall-notebook").addEventListener("click", () => openBook("recall", true));
   bookSelect.addEventListener("change", () => openBook(bookSelect.value));
   overview.addEventListener("click", () => {
     if (compact.matches && !mapDialog.open) mapDialog.showModal();
@@ -804,6 +894,7 @@ var __spreadValues = (a, b) => {
       if (epoch !== accountEpoch) return;
       replaceState(book, cleared);
       wrongOnly = false;
+      setReviewPosition(null);
       revealedRecall = null;
       refreshPractice();
       accountStatus("本书进度已清空，已同步到云端");

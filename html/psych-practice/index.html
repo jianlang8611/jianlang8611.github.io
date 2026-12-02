@@ -377,6 +377,13 @@
   .recall-knowledge h3 { margin: 0 0 .42rem; color: #163954; font-size: 1rem; }
   .recall-knowledge p { margin: 0; white-space: pre-line; line-height: 1.85; overflow-wrap: anywhere; }
   #recall-empty-status { margin: .85rem 0 0; color: var(--muted); }
+  .notebooks { margin-bottom: 1.8rem; }
+  .notebooks h3 { margin: 0 0 .65rem; font-size: 1.12rem; }
+  .notebook-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .notebook-link { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .8rem; padding: .75rem .95rem; text-align: left; }
+  .notebook-link small { font-weight: 500; color: var(--muted); }
+  #quiz-review-books { display: grid; gap: .46rem; margin-top: .7rem; }
+  #review-attempt { margin: .8rem 0 0; color: var(--bad); font-weight: 600; }
 
   @media (max-width: 860px) {
     .book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
@@ -403,6 +410,8 @@
   #startup-status a { text-decoration: none; }
 </style>
 <link rel="stylesheet" href="account.css">
+<link id="practice-data-preload" rel="preload" as="fetch" crossorigin="anonymous" href="questions.b64e6c8052a4.json">
+<script id="practice-app" defer src="app.af79f3b73031.js" data-questions="questions.b64e6c8052a4.json" onerror="window.PracticeStartup.fail()"></script>
 <script id="practice-startup">
 (function () {
   var done = false, failed = false, timer;
@@ -429,7 +438,6 @@
   timer = setTimeout(function () { if (!done) window.PracticeStartup.fail(); }, 20000);
 })();
 </script>
-<script id="practice-app" defer src="app.94d8243f9753.js" data-questions="questions.b64e6c8052a4.json" onerror="window.PracticeStartup.fail()"></script>
 </head>
 <body>
 <header class="masthead">
@@ -469,6 +477,14 @@
     <h2 id="shelf-title" tabindex="-1">选择练习册</h2>
     <p>选择一本开始练习。登录后，进度会在你的设备之间同步。</p>
   </div>
+  <section class="notebooks" aria-labelledby="notebooks-title">
+    <h3 id="notebooks-title">错题本</h3>
+    <div class="notebook-list">
+      <button id="quiz-notebook" class="secondary notebook-link" type="button" aria-expanded="false" aria-controls="quiz-review-books">刷题错题本 <small id="quiz-notebook-count"></small></button>
+      <button id="recall-notebook" class="secondary notebook-link" type="button">背诵错题本 <small id="recall-notebook-count"></small></button>
+    </div>
+    <div id="quiz-review-books" hidden></div>
+  </section>
   <div class="book-list" id="book-list"></div>
 </section>
 <div class="book-bar" id="book-bar" hidden>
@@ -510,6 +526,7 @@
           <button class="primary" type="button" id="submit-answer" disabled>提交答案</button>
           <p id="selection-count">选齐后提交</p>
         </div>
+        <p id="review-attempt" aria-live="polite" hidden>这次还没答对，题目继续留在错题本。</p>
         <section class="feedback" id="feedback" aria-labelledby="explanation-title" hidden>
           <div class="feedback-heading">
             <strong id="result"></strong><span id="answer-key"></span><span id="submitted-key"></span>
