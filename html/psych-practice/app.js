@@ -161,9 +161,13 @@ var __spreadValues = (a, b) => {
     return value;
   }
   function cleanState(book, saved) {
+    const legacyPosition = isRecall(book) && book.questions.find((question) => {
+      var _a;
+      return (_a = question.legacyIds) == null ? void 0 : _a.includes(saved == null ? void 0 : saved.position);
+    });
     const state = {
       generation: Number.isInteger(saved == null ? void 0 : saved.generation) ? saved.generation : 0,
-      position: book.questionById.has(saved == null ? void 0 : saved.position) ? saved.position : book.questions[0].id,
+      position: book.questionById.has(saved == null ? void 0 : saved.position) ? saved.position : (legacyPosition == null ? void 0 : legacyPosition.id) || book.questions[0].id,
       answers: answerEntries(book, saved == null ? void 0 : saved.answers),
       drafts: answerEntries(book, saved == null ? void 0 : saved.drafts, true),
       dirty: Boolean(saved == null ? void 0 : saved.dirty)
@@ -320,9 +324,11 @@ var __spreadValues = (a, b) => {
     return typeof value === "string" && value.length > 0 && [...value].every((letter) => letters.slice(0, question.options.length).includes(letter)) && value === [...new Set(value)].sort().join("") && (question.kind === "multi" || value.length === 1);
   }
   function answerEntries(book, saved, isDraft = false) {
+    var _a, _b;
     const result = /* @__PURE__ */ Object.create(null);
     for (const question of book.questions) {
-      const value = saved == null ? void 0 : saved[question.id];
+      const legacyId = isRecall(book) && ((_a = question.legacyIds) == null ? void 0 : _a.find((id) => validChoice(question, saved == null ? void 0 : saved[id])));
+      const value = (_b = saved == null ? void 0 : saved[question.id]) != null ? _b : saved == null ? void 0 : saved[legacyId];
       if ((!isDraft || question.kind === "multi") && validChoice(question, value)) result[question.id] = value;
     }
     return result;
@@ -665,6 +671,23 @@ var __spreadValues = (a, b) => {
     }
     setImages("explanation-image", submitted && question.explanationImage, "本题原书解析截图");
   }
+  function renderRecallText(text) {
+    const target = get("recall-knowledge-text");
+    const parts = text.split(/(^[0-9０-９]{1,2}[.．、](?![0-9０-９])|[（(][ \t]*[0-9０-９]{1,2}[ \t]*[)）]|[①-⑳])/m);
+    const content = document.createDocumentFragment();
+    parts.forEach((part, index) => {
+      if (!part) return;
+      if (index % 2 === 0) {
+        content.appendChild(document.createTextNode(part));
+      } else {
+        const marker = document.createElement("mark");
+        marker.className = "recall-number";
+        marker.textContent = part;
+        content.appendChild(marker);
+      }
+    });
+    replaceChildren(target, content);
+  }
   function renderQuestion() {
     const recall = isRecall(activeBook);
     const visible = visibleQuestions();
@@ -701,7 +724,7 @@ var __spreadValues = (a, b) => {
       const revealed = revealedRecall === question.id && progress.answers[question.id] === "B";
       get("submission").hidden = feedback.hidden = true;
       get("recall-knowledge").hidden = !revealed;
-      get("recall-knowledge-text").textContent = revealed ? question.explanation : "";
+      renderRecallText(revealed ? question.explanation : "");
       get("recall-forget").setAttribute("aria-expanded", String(revealed));
       get("recall-empty-status").hidden = wrongOnly || viewIndex !== visible.length - 1 || progress.answers[question.id] !== "A";
     } else {
@@ -760,7 +783,7 @@ var __spreadValues = (a, b) => {
       updateOverview();
     }
     updateShelf();
-    get("announcement").textContent = remembered ? "已标记记得。" : "已加入背诵错题本，知识要点已展开。";
+    get("announcement").textContent = remembered ? "已标记记得。" : "已加入背诵错题本，笔记原文已展开。";
   }
   function submit(letterSet) {
     const question = currentQuestion();
