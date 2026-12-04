@@ -410,9 +410,9 @@
   dialog.fallback-dialog[open] { display: block; position: fixed; z-index: 1000; inset: 1rem; margin: auto; max-height: calc(100vh - 2rem); overflow: auto; background: white; box-shadow: 0 0 0 100vmax #21172d82; }
   #startup-status a { text-decoration: none; }
 </style>
-<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="account.css?v=20fa83443af4">
 <link id="practice-data-preload" rel="preload" as="fetch" crossorigin="anonymous" href="questions.25c26cf8ff0e.json">
-<script id="practice-app" defer src="app.48167c77da3f.js" data-questions="questions.25c26cf8ff0e.json" onerror="window.PracticeStartup.fail()"></script>
+<script id="practice-app" defer src="app.f3070da9ec8f.js" data-questions="questions.25c26cf8ff0e.json" onerror="window.PracticeStartup.fail()"></script>
 <script id="practice-startup">
 (function () {
   var done = false, failed = false, timer;
@@ -465,6 +465,16 @@
   <p id="login-error" role="alert" hidden></p>
   <div class="dialog-actions"><button id="cancel-login" class="secondary" type="button">取消</button><button id="login-submit" class="primary" type="submit">登录</button></div>
 </form></dialog>
+<dialog id="recall-edit-dialog" aria-labelledby="recall-edit-title"><form id="recall-edit-form">
+  <h2 id="recall-edit-title">编辑背诵内容</h2>
+  <p>保存后，这张卡片会使用修改后的内容，并同步到其他设备。</p>
+  <label for="recall-edit-stem">题干</label>
+  <textarea id="recall-edit-stem" rows="3" maxlength="500" required></textarea>
+  <label for="recall-edit-explanation">解析</label>
+  <textarea id="recall-edit-explanation" rows="10" maxlength="20000" required></textarea>
+  <p id="recall-edit-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button id="recall-edit-cancel" class="secondary" type="button">取消</button><button id="recall-edit-save" class="primary" type="submit">保存修改</button></div>
+</form></dialog>
 <section id="startup-status" class="shelf" role="status" aria-live="polite">
   <div class="shelf-intro"><h2 id="startup-title">正在加载练习册</h2>
     <p id="startup-message">题目加载后即可开始练习。</p>
@@ -508,17 +518,18 @@
         <span id="position"></span>
       </header>
       <div class="question-content">
-        <div class="question-meta"><span class="tag" id="question-type"></span><span id="question-number"></span></div>
+        <div class="question-meta"><span class="tag" id="question-type"></span><span id="question-number"></span><button id="edit-recall" class="secondary" type="button" hidden>编辑</button></div>
         <h2 id="question-text" tabindex="-1"></h2>
         <div id="question-image" hidden></div>
         <div class="choices" id="choices" role="group" aria-labelledby="question-text"></div>
         <div id="recall-controls" hidden>
+          <p id="recall-content-status" role="status" hidden></p>
           <div class="recall-actions" role="group" aria-label="自评记忆情况">
             <button id="recall-remember" class="primary" type="button">记得</button>
             <button id="recall-forget" class="secondary" type="button" aria-controls="recall-knowledge" aria-expanded="false">不记得</button>
           </div>
           <section id="recall-knowledge" class="recall-knowledge" aria-labelledby="recall-knowledge-title" hidden>
-            <h3 id="recall-knowledge-title">笔记原文</h3>
+            <h3 id="recall-knowledge-title">知识点解析</h3>
             <p id="recall-knowledge-text"></p>
           </section>
           <p id="recall-empty-status" role="status" hidden>已到最后一个概念。</p>

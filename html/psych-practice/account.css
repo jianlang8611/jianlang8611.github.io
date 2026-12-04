@@ -6,7 +6,7 @@
 .empty-wrong { padding: 2rem; }
 .empty-wrong h2 { font-size: 1.25rem; }
 .empty-wrong p { color: var(--muted); line-height: 1.7; }
-#login-dialog { width: min(calc(100% - 2rem), 25rem); max-width: none; padding: 1.6rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); }
+#login-dialog { position: fixed; inset: 0; margin: auto; height: max-content; max-height: calc(100vh - 2rem); overflow: auto; background: white; width: min(calc(100% - 2rem), 25rem); max-width: none; padding: 1.6rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); }
 #login-dialog::backdrop { background: #21172d82; }
 #login-dialog h2 { margin: 0; font-size: 1.3rem; }
 #login-dialog p { color: var(--muted); line-height: 1.6; }
@@ -15,6 +15,16 @@
 #login-dialog input:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 #login-dialog #login-error { color: var(--bad); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1.3rem; }
+#edit-recall { margin-left: auto; padding: .3rem .75rem; font-size: .88rem; }
+#recall-content-status { color: #234e70; font-size: .9rem; line-height: 1.6; }
+#recall-edit-dialog { position: fixed; inset: 0; margin: auto; height: max-content; background: white; width: min(calc(100% - 1.35rem), 42rem); max-width: none; max-height: calc(100vh - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--line); border-radius: .8rem; color: var(--ink); }
+#recall-edit-dialog::backdrop { background: #21172d82; }
+#recall-edit-dialog h2 { margin: 0; font-size: 1.3rem; }
+#recall-edit-dialog p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+#recall-edit-dialog label { display: block; margin: 1rem 0 .4rem; font-weight: 600; }
+#recall-edit-dialog textarea { display: block; width: 100%; min-height: 4rem; padding: .7rem; resize: vertical; border: 1px solid #c7c1d4; border-radius: .5rem; font: inherit; font-size: 1rem; line-height: 1.7; }
+#recall-edit-dialog textarea:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+#recall-edit-dialog #recall-edit-error { color: var(--bad); }
 @media (max-width: 630px) {
   .masthead-inner { flex-wrap: wrap; }
   .header-actions { flex-wrap: wrap; }

@@ -69,7 +69,7 @@ var __spreadValues = (a, b) => {
     while (node.firstChild) node.removeChild(node.firstChild);
     for (const child of children) node.appendChild(child);
   }
-  for (const id of ["login-dialog", "map-dialog", "scan-dialog"]) {
+  for (const id of ["login-dialog", "map-dialog", "scan-dialog", "recall-edit-dialog"]) {
     const dialog = get(id);
     if (typeof dialog.showModal !== "function") {
       dialog.classList.add("fallback-dialog");
@@ -142,6 +142,12 @@ var __spreadValues = (a, b) => {
   let syncTimer;
   const revisions = /* @__PURE__ */ new Map();
   const isRecall = (book) => (book == null ? void 0 : book.mode) === "recall";
+  const recallContents = /* @__PURE__ */ Object.create(null);
+  const contentCacheKey = "psych-practice-recall-content-v1";
+  let contentPromise = null;
+  let contentMessage = "";
+  let editingRecall = null;
+  let savingRecall = false;
   function storageKey(book) {
     return prefix + (session ? "account:" + session.username + ":" : "") + book.id;
   }
@@ -157,8 +163,79 @@ var __spreadValues = (a, b) => {
       body: body ? JSON.stringify(body) : void 0
     }, 15e3);
     const value = await response.json();
-    if (!response.ok) throw Object.assign(new Error(value.error || "同步失败"), { status: response.status, state: value.state });
+    if (!response.ok) throw Object.assign(new Error(value.error || "同步失败"), { status: response.status, state: value.state, content: value.content });
     return value;
+  }
+  function applyRecallContents(contents) {
+    var _a, _b;
+    for (const [id, content] of Object.entries(contents || {})) {
+      const question = (_a = books.get("recall")) == null ? void 0 : _a.questionById.get(id);
+      if (!question || typeof (content == null ? void 0 : content.stem) !== "string" || typeof (content == null ? void 0 : content.explanation) !== "string" || !Number.isInteger(content.revision) || content.revision < 1 || content.revision < (((_b = recallContents[id]) == null ? void 0 : _b.revision) || 0)) continue;
+      recallContents[id] = content;
+      question.stem = content.stem;
+      question.explanation = content.explanation;
+    }
+    try {
+      localStorage.setItem(contentCacheKey, JSON.stringify(recallContents));
+    } catch (e) {
+      reportStorageIssue();
+    }
+  }
+  async function pullRecallContents() {
+    if (contentPromise) return contentPromise;
+    contentPromise = (async () => {
+      try {
+        const result = await request("/recall-content", "GET", void 0, null);
+        applyRecallContents(result.contents);
+        contentMessage = "";
+      } catch (e) {
+        contentMessage = "暂未取到最新修改，联网后会自动更新。";
+      }
+      if (isRecall(activeBook)) {
+        buildOverview();
+        renderQuestion();
+      }
+    })();
+    try {
+      await contentPromise;
+    } finally {
+      contentPromise = null;
+    }
+  }
+  function editFieldsDisabled(disabled) {
+    get("recall-edit-stem").disabled = disabled;
+    get("recall-edit-explanation").disabled = disabled;
+    get("recall-edit-save").disabled = disabled;
+  }
+  async function openRecallEditor() {
+    var _a;
+    if (!session || !isRecall(activeBook)) return;
+    const question = currentQuestion();
+    if (!question) return;
+    const editor = { question, epoch: accountEpoch, revision: 0 };
+    editingRecall = editor;
+    get("recall-edit-stem").value = question.stem;
+    get("recall-edit-explanation").value = question.explanation;
+    get("recall-edit-error").hidden = true;
+    get("recall-edit-save").textContent = "正在读取…";
+    editFieldsDisabled(true);
+    get("recall-edit-dialog").showModal();
+    try {
+      const result = await request("/recall-content/" + question.id, "GET", void 0, null);
+      if (editingRecall !== editor || editor.epoch !== accountEpoch) return;
+      applyRecallContents({ [question.id]: result.content });
+      editor.revision = ((_a = result.content) == null ? void 0 : _a.revision) || 0;
+      get("recall-edit-stem").value = question.stem;
+      get("recall-edit-explanation").value = question.explanation;
+      editFieldsDisabled(false);
+      get("recall-edit-stem").focus();
+    } catch (e) {
+      if (editingRecall !== editor) return;
+      get("recall-edit-error").textContent = "暂时无法读取最新内容，请关闭后联网重试。";
+      get("recall-edit-error").hidden = false;
+    } finally {
+      if (editingRecall === editor) get("recall-edit-save").textContent = "保存修改";
+    }
   }
   function cleanState(book, saved) {
     const legacyPosition = isRecall(book) && book.questions.find((question) => {
@@ -691,6 +768,7 @@ var __spreadValues = (a, b) => {
   function renderQuestion() {
     const recall = isRecall(activeBook);
     const visible = visibleQuestions();
+    get("edit-recall").hidden = !recall || !session;
     get("question-card").hidden = wrongOnly && !visible.length;
     get("question-card").classList.toggle("recall-card", recall);
     get("empty-wrong").hidden = !wrongOnly || Boolean(visible.length);
@@ -724,6 +802,8 @@ var __spreadValues = (a, b) => {
       const revealed = revealedRecall === question.id && progress.answers[question.id] === "B";
       get("submission").hidden = feedback.hidden = true;
       get("recall-knowledge").hidden = !revealed;
+      get("recall-content-status").textContent = contentMessage;
+      get("recall-content-status").hidden = !contentMessage;
       renderRecallText(revealed ? question.explanation : "");
       get("recall-forget").setAttribute("aria-expanded", String(revealed));
       get("recall-empty-status").hidden = wrongOnly || viewIndex !== visible.length - 1 || progress.answers[question.id] !== "A";
@@ -858,6 +938,61 @@ var __spreadValues = (a, b) => {
   get("submit-answer").addEventListener("click", () => submit(wrongOnly ? reviewDraft : progress.drafts[progress.position]));
   get("recall-remember").addEventListener("click", () => gradeRecall(true));
   get("recall-forget").addEventListener("click", () => gradeRecall(false));
+  get("edit-recall").addEventListener("click", openRecallEditor);
+  get("recall-edit-cancel").addEventListener("click", () => {
+    if (savingRecall) return;
+    editingRecall = null;
+    get("recall-edit-dialog").close();
+  });
+  get("recall-edit-dialog").addEventListener("cancel", (event) => {
+    if (savingRecall) event.preventDefault();
+    else editingRecall = null;
+  });
+  get("recall-edit-form").addEventListener("submit", async (event) => {
+    var _a;
+    event.preventDefault();
+    const editor = editingRecall;
+    if (!editor || !session || savingRecall || editor.epoch !== accountEpoch) return;
+    const stem = get("recall-edit-stem").value;
+    const explanation = get("recall-edit-explanation").value;
+    if (!stem.trim() || !explanation.trim()) {
+      get("recall-edit-error").textContent = "题干和解析不能为空。";
+      get("recall-edit-error").hidden = false;
+      return;
+    }
+    savingRecall = true;
+    editFieldsDisabled(true);
+    get("recall-edit-cancel").disabled = true;
+    get("recall-edit-save").textContent = "正在保存…";
+    get("recall-edit-error").hidden = true;
+    try {
+      const result = await request("/recall-content/" + editor.question.id, "POST", { stem, explanation, revision: editor.revision });
+      if (editor.epoch !== accountEpoch || editingRecall !== editor) return;
+      applyRecallContents({ [editor.question.id]: result.content });
+      contentMessage = "修改已保存。";
+      editingRecall = null;
+      get("recall-edit-dialog").close();
+      buildOverview();
+      renderQuestion();
+      questionText.focus({ preventScroll: true });
+      get("announcement").textContent = "题干和解析已保存。";
+    } catch (error) {
+      if (editingRecall !== editor) return;
+      if (error.status === 409) {
+        applyRecallContents({ [editor.question.id]: error.content });
+        editor.revision = ((_a = error.content) == null ? void 0 : _a.revision) || 0;
+        get("recall-edit-error").textContent = "这道题已在另一设备修改。你的输入已保留；再次保存会用当前输入覆盖最新内容。";
+      } else {
+        get("recall-edit-error").textContent = error.status === 401 ? "登录已过期，请重新登录。当前输入已保留。" : "未能确认保存成功，当前输入已保留，请联网后重试。";
+      }
+      get("recall-edit-error").hidden = false;
+    } finally {
+      savingRecall = false;
+      editFieldsDisabled(false);
+      get("recall-edit-cancel").disabled = false;
+      get("recall-edit-save").textContent = "保存修改";
+    }
+  });
   function stepQuestion(delta) {
     const visible = visibleQuestions();
     const next = visible[visible.indexOf(currentQuestion()) + delta];
@@ -954,6 +1089,7 @@ var __spreadValues = (a, b) => {
       showShelf();
       accountStatus("正在读取云端进度…");
       await pullProgress();
+      await pullRecallContents();
     } catch (error) {
       get("login-error").textContent = error.status ? error.message : "暂时无法连接服务器，请稍后重试。";
       get("login-error").hidden = false;
@@ -962,6 +1098,9 @@ var __spreadValues = (a, b) => {
     }
   });
   get("logout-button").addEventListener("click", async () => {
+    if (savingRecall) return;
+    editingRecall = null;
+    get("recall-edit-dialog").close();
     get("logout-button").disabled = true;
     try {
       await synchronize();
@@ -981,13 +1120,21 @@ var __spreadValues = (a, b) => {
       get("logout-button").disabled = false;
     }
   });
-  window.addEventListener("online", () => pullProgress());
+  window.addEventListener("online", () => {
+    pullProgress();
+    pullRecallContents();
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && session && !resetting && !syncPromise) pullProgress();
+    if (document.visibilityState === "visible") {
+      pullRecallContents();
+      if (session && !resetting && !syncPromise) pullProgress();
+    }
   });
   setInterval(() => {
+    pullRecallContents();
     if (session && !resetting && !syncPromise) pullProgress();
   }, 3e4);
+  applyRecallContents(readStorage(contentCacheKey));
   buildShelf();
   get("question-card").hidden = false;
   map.hidden = false;
@@ -997,6 +1144,7 @@ var __spreadValues = (a, b) => {
   accountStatus(session ? "正在读取云端进度…" : "");
   if (window.PracticeStartup) window.PracticeStartup.ready();
   if (session) pullProgress();
+  pullRecallContents();
 })().catch((error) => {
   console.error("Practice startup failed", error);
   if (window.PracticeStartup) window.PracticeStartup.fail();
