@@ -167,10 +167,11 @@ var __spreadValues = (a, b) => {
     return value;
   }
   function applyRecallContents(contents) {
-    var _a, _b;
+    var _a;
     for (const [id, content] of Object.entries(contents || {})) {
-      const question = (_a = books.get("recall")) == null ? void 0 : _a.questionById.get(id);
-      if (!question || typeof (content == null ? void 0 : content.stem) !== "string" || typeof (content == null ? void 0 : content.explanation) !== "string" || !Number.isInteger(content.revision) || content.revision < 1 || content.revision < (((_b = recallContents[id]) == null ? void 0 : _b.revision) || 0)) continue;
+      const book = bookList.find((book2) => isRecall(book2) && book2.questionById.has(id));
+      const question = book == null ? void 0 : book.questionById.get(id);
+      if (!question || typeof (content == null ? void 0 : content.stem) !== "string" || typeof (content == null ? void 0 : content.explanation) !== "string" || !Number.isInteger(content.revision) || content.revision < 1 || content.revision < (((_a = recallContents[id]) == null ? void 0 : _a.revision) || 0)) continue;
       recallContents[id] = content;
       question.stem = content.stem;
       question.explanation = content.explanation;
@@ -494,7 +495,8 @@ var __spreadValues = (a, b) => {
       const count = Object.keys(state.answers).length;
       const wrong = book.questions.filter((q) => isPending(q, state)).length;
       if (isRecall(book)) {
-        get("recall-notebook-count").textContent = wrong + " 个待复习";
+        const notebookCount = get(book.id === "recall-uncircled" ? "uncircled-notebook-count" : "recall-notebook-count");
+        if (notebookCount) notebookCount.textContent = wrong + " 个待复习";
         detail.textContent = "已背 " + count + " / " + book.questions.length + " 个 · 待复习 " + wrong;
         action.textContent = count ? "继续背诵" : "开始背诵";
       } else {
@@ -1007,6 +1009,7 @@ var __spreadValues = (a, b) => {
     get("quiz-notebook").setAttribute("aria-expanded", String(!section.hidden));
   });
   get("recall-notebook").addEventListener("click", () => openBook("recall", true));
+  if (get("uncircled-notebook")) get("uncircled-notebook").addEventListener("click", () => openBook("recall-uncircled", true));
   bookSelect.addEventListener("change", () => openBook(bookSelect.value));
   overview.addEventListener("click", () => {
     if (compact.matches && !mapDialog.open) mapDialog.showModal();
