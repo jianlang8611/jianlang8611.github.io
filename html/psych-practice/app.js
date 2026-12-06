@@ -752,6 +752,7 @@ var __spreadValues = (a, b) => {
   }
   function renderRecallText(text) {
     const target = get("recall-knowledge-text");
+    target.classList.toggle("original-note", (activeBook == null ? void 0 : activeBook.textFormat) === "original-note");
     const parts = text.split(/(^[0-9０-９]{1,2}[.．、](?![0-9０-９])|[（(][ \t]*[0-9０-９]{1,2}[ \t]*[)）]|[①-⑳])/m);
     const content = document.createDocumentFragment();
     parts.forEach((part, index) => {
