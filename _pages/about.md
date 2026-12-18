@@ -29,10 +29,6 @@ Feel free to contact me if you have any questions about my research or potential
 - *2026.04*: &nbsp;💦💦 We release the <strong>first comprehensive repository</strong> of resources on <strong>modality-missing learning</strong> at [awesome-modality-missing-learning
 ](https://github.com/Jian-Lang/awesome-modality-missing-learning).
 - *2026.04*: &nbsp;🎉🎉 1 Paper is accepted by ACL 2026 Findings!
-- *2026.02*: &nbsp;🎉🎉 1 Paper is accepted by TCSVT 2026. 
-- *2026.02*: &nbsp;🎉🎉 1 Paper is accepted by CVPR 2026 Findings. 
-- *2025.11*: &nbsp;🎉🎉 3 Papers are accepted by KDD 2026! See you in Jeju!
-- *2025.10*: &nbsp;🎉🎉 Get Postgraduate National Scholarship again.
 
 
 
