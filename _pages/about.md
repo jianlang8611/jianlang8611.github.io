@@ -21,6 +21,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 
 # 🔥 News
+- *2026.12*: &nbsp;🎉🎉 3 Papers are accepted to ICLR 2027! See you in San Francisco!
 - *2026.10*: &nbsp;🎉🎉 Selected for the 2026 [Young Science and Technology Scientists Sponsorship Program by CAST - Doctoral Student Special Plan](https://rczx.cast.org.cn/sy/tzgg/art/2026/art_3c9cc64b5a914fa2b0e43e113ce66c39.html), with the China Computer Federation (CCF) as the sponsoring society!
 - *2026.09*: &nbsp;🎉🎉 1 Paper is accepted by NeurIPS 2026! Congrats to my golden partner Rongpei.
 - *2026.06*: &nbsp;🎉🎉 Get SIGKDD-supported KDD 2026 Student Travel Award!
