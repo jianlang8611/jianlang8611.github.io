@@ -121,16 +121,21 @@
     
 
     .paper-box-image{
-        position: relative;
         display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: .35em;
+        row-gap: 3px;
+        background: white;
+        box-shadow: 3px 3px 6px #888;
         width: 100%;
         max-width: 400px;
         margin: 0 auto;
         order: 2;
         img {
-            max-width: 400px;
-            box-shadow: 3px 3px 6px #888;
-            object-fit: cover;
+            width: 100%;
+            height: auto;
         }
     }
     
@@ -168,62 +173,35 @@ h1:before, .anchor:before {
     margin-top: -$scroll_offset;
 }
 
-.badge {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    position: absolute;
-    top: .5em;
-    left: -.5em;
-    white-space: nowrap;
-    color: white;
-    background-color: #00369f;
-    font-size: .8em;
-}
-
 .personalization-heading + .paper-box {
     padding-top: .65em;
 }
 
-// A notched ribbon folded around the top-right edge of the figure.
-.paper-ribbon {
-    position: absolute;
-    top: .5em;
-    right: -.5em;
-    padding: 0 .75em 0 1.1em;
-    color: white;
-    font-size: .8em;
-    font-weight: 700;
-    line-height: 1.6;
-    white-space: nowrap;
-    isolation: isolate;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2));
-
-    &::before, &::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        z-index: -1;
+.paper-box-image {
+    .badge, .paper-ribbon {
+        padding: 0 .85em;
+        line-height: 1.4;
+        white-space: nowrap;
+        color: white;
+        font-size: clamp(11px, .8em, 14px);
     }
 
-    &::before {
-        inset: 0;
-        background: #b61e38;
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%);
+    .badge {
+        margin-left: -.5em;
+        background-color: #00369f;
     }
 
-    &::after {
-        top: 100%;
-        border-top: .45em solid #701126;
-        border-right: .5em solid transparent;
+    .paper-ribbon {
+        margin-left: auto;
+        margin-right: -.5em;
+        background-color: #b61e38;
     }
-}
 
-@media (min-width: 500px) and (max-width: 700px) {
-    .paper-box-image .badge, .paper-ribbon {
-        font-size: 11px;
-    }
-    .paper-box-image .badge {
-        padding: 0 .5em;
+    @media (max-width: 700px) {
+        .badge, .paper-ribbon {
+            font-size: 11px;
+            padding: 0 .5em;
+        }
     }
 }
 

@@ -12,7 +12,7 @@ redirect_from:
 
 I am a first-year PhD student in a combined master's–PhD program in Software Engineering at the University of Electronic Science and Technology of China (UESTC), under the supervision of Prof. [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ). Previously, I received a Bachelor of Engineering degree from Fuzhou University.
 
-My research mainly focuses on <strong>Personalized & Robust Multimodal Intelligence</strong> for <strong>non-ideal</strong> and <strong>dynamic</strong> real-world environments. I am enthusiastic about designing multimodal systems that work effectively under <strong>(1) user-specific dynamics</strong> (e.g., long-term MLLM personalization) and <strong>(2) non-ideal, imperfect inputs and environments</strong> (e.g., missing modalities, distribution shifts).
+My research focuses on <strong>Personalized & Robust Multimodal Intelligence</strong> for <strong>non-ideal</strong> and <strong>dynamic</strong> real-world environments. I am enthusiastic about designing multimodal systems that work effectively under <strong>(1) user-specific dynamics</strong> (e.g., long-term MLLM personalization) and <strong>(2) non-ideal, imperfect inputs and environments</strong> (e.g., missing modalities, distribution shifts).
 Previously, I was also interested in understanding, detecting, and moderating <strong>user-generated multimodal content and videos</strong> on online platforms, with a focus on improving the <strong>generalization, robustness, and interpretability</strong> of detection models in dynamic real-world scenarios, while leveraging MLLMs and intelligent agents.
 
 <p class="research-focus">Recently, I have been particularly interested in <strong>analyzing the capabilities of personalized MLLM assistants in long-horizon interactions</strong> and <strong>enhancing these capabilities through post-training</strong>.</p>
@@ -53,8 +53,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
 
-- We are the first to define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term interactions help a model render the same T2I prompt as different users **imagine** it?
-- **VIMG-Bench**, the **first benchmark** for this task, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user.
+- We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a persona MLLM assistant render the same T2I prompt as different users **imagine** it?
+- **VIMG-Bench**, the **first benchmark**, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
 </div>
 </div>
 
@@ -87,7 +87,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing the Open-World Personalization: Towards Open-Set Personalized MLLM Assistant](https://arxiv.org/abs/2611.14118)
@@ -101,7 +101,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame.jpg' alt="TAME overview" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/tame.jpg' alt="TAME overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
