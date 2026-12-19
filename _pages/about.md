@@ -53,7 +53,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
 
-**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou
+<span class="vimg-authors">**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou</span>
+{: .vimg-byline}
 
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
 
