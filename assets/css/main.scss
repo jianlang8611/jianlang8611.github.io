@@ -121,9 +121,11 @@
     
 
     .paper-box-image{
-        justify-content: center;
+        position: relative;
         display: flex;
         width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
         order: 2;
         img {
             max-width: 400px;
@@ -139,9 +141,8 @@
     
     @include breakpoint($medium) {
         .paper-box-image{
-            justify-content: left;
-            min-width: 200px;
-            max-width: 40%;
+            width: 40%;
+            margin: 0;
             order: 1;
         }
         
@@ -171,27 +172,16 @@ h1:before, .anchor:before {
     padding-left: 1rem;
     padding-right: 1rem;
     position: absolute;
-    margin-top: .5em;
-    margin-left: -.5em;
+    top: .5em;
+    left: -.5em;
+    white-space: nowrap;
     color: white;
     background-color: #00369f;
     font-size: .8em;
 }
 
-.paper-figure {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-
-    img {
-        display: block;
-    }
-
-    .badge {
-        top: 0;
-        left: 0;
-        white-space: nowrap;
-    }
+.personalization-heading + .paper-box {
+    padding-top: .65em;
 }
 
 // A notched ribbon folded around the top-right edge of the figure.
@@ -229,10 +219,10 @@ h1:before, .anchor:before {
 }
 
 @media (min-width: 500px) and (max-width: 700px) {
-    .paper-figure .badge, .paper-ribbon {
+    .paper-box-image .badge, .paper-ribbon {
         font-size: 11px;
     }
-    .paper-figure .badge {
+    .paper-box-image .badge {
         padding: 0 .5em;
     }
 }

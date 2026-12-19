@@ -38,17 +38,12 @@ Feel free to contact me if you have any questions about my research or potential
 
 ## 🧑‍🦱 Personalized Multimodal Learning
 
-<div style="margin-top: 32px;"></div>
+<div style="margin-top: 20px;"></div>
 
 ### 🗓️💬 Long-Term Human-MLLM Interaction based Personalization
+{: .personalization-heading}
 
-<div class='paper-box'><div class='paper-box-image'>
-<div class="paper-figure">
-<div class="badge">ICLR 2027</div>
-<span class="paper-ribbon">Know Me</span>
-<img src='images/vimg.jpg' alt="Two users receive different images from the same prompts based on their past conversations" width="100%">
-</div>
-</div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon">Know Me</span><img src='images/vimg.jpg' alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
@@ -63,12 +58,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'>
-<div class="paper-figure">
-<div class="badge">ICLR 2027</div>
-<img src='images/smile.jpg' alt="SMILE distills conversation history for the current query before a larger model answers" width="100%">
-</div>
-</div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><img src='images/smile.jpg' alt="SMILE distills conversation history for the current query before a larger model answers" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization](https://openreview.net/pdf?id=q7gKctvQzh)
@@ -83,12 +73,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'>
-<div class="paper-figure">
-<div class="badge">ICLR 2027</div>
-<img src='images/trust.jpg' alt="Four types of questions in PersonaTrust, from general questions to those that cannot be answered" width="100%">
-</div>
-</div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><img src='images/trust.jpg' alt="Four types of questions in PersonaTrust, from general questions to those that cannot be answered" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants](https://openreview.net/pdf?id=fRIys2GjMw)
@@ -102,13 +87,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'>
-<div class="paper-figure">
-<div class="badge">NeurIPS 2026</div>
-<span class="paper-ribbon">Concept-Centric</span>
-<img src='images/tame-o.jpg' alt="TAME-O overview" width="100%">
-</div>
-</div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing the Open-World Personalization: Towards Open-Set Personalized MLLM Assistant](https://arxiv.org/abs/2611.14118)
@@ -122,13 +101,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'>
-<div class="paper-figure">
-<div class="badge">KDD 2026</div>
-<span class="paper-ribbon">Concept-Centric</span>
-<img src='images/tame.jpg' alt="TAME overview" width="100%">
-</div>
-</div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame.jpg' alt="TAME overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
