@@ -69,7 +69,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
-- **Test-time scaling** lets us upgrade the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
+- **Test-time scaling** upgrades the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
 </div>
 </div>
 
