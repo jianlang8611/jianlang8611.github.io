@@ -43,7 +43,7 @@ Feel free to contact me if you have any questions about my research or potential
 ### 🗓️💬 Long-Term Human-MLLM Interaction based Personalization
 {: .personalization-heading}
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon paper-ribbon--gold">Know Me</span><img src='images/vimg.jpg' style="--crop-ratio: 1388 / 715" alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon paper-ribbon--red">Know Me</span><img src='images/vimg.jpg' style="--crop-ratio: 1388 / 715" alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
@@ -68,7 +68,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each personalized query. A frozen large MLLM reasons over it.
-- **Test-time personalization scaling** upgrades the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history**.
+- **Test-time personalization scaling** upgrades the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history**. SMILE even outperforms the same reasoning model given 100% of the history.
 </div>
 </div>
 
