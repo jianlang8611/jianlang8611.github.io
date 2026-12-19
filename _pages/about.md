@@ -95,7 +95,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 **NeurIPS 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2611.14118) \| [**GitHub**](https://github.com/ronpay/TAME-O)
 
-- TAME-O, an extension of TAME that enables open-set personalization for MLLM assistants in open-world environments.
+- **TAME-O** is the **first long-context MLLM assistant for open-set personalization**.
+- **LCMP-O** builds on LCMP by challenging assistants to tell new concepts apart from familiar lookalikes.
 
 </div>
 </div>
@@ -109,7 +110,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 **KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME)
 
-- TAME, the first training-free and **state-aware** personalized Multimodal Large Multimodal Model assistant powered by double memories.
+- **TAME** is the **first training-free, state-aware** personalized MLLM assistant. It uses separate memories for short-term events and lasting traits.
+- **LCMP** is the **first benchmark for long-context MLLM personalization**. It tests how well assistants track changes over time.
 </div>
 </div>
 
