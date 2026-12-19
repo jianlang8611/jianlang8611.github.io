@@ -44,7 +44,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 <div class='paper-box'><div class='paper-box-image'>
 <div class="paper-figure">
-<div class="paper-badges"><span class="badge">ICLR 2027</span><span class="badge paper-topic">Know Me</span></div>
+<div class="badge">ICLR 2027</div>
+<span class="paper-ribbon">Know Me</span>
 <img src='images/vimg.jpg' alt="Two users receive different images from the same prompts based on their past conversations" width="100%">
 </div>
 </div>
@@ -58,13 +59,12 @@ Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human
 
 - We are the first to define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term interactions help a model render the same T2I prompt as different users **imagine** it?
 - **VIMG-Bench**, the **first benchmark** for this task, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user.
-- **VIMGer** uses SFT and GRPO-style RL to teach unified multimodal models to visualize what users leave unsaid.
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'>
 <div class="paper-figure">
-<div class="paper-badges"><span class="badge">ICLR 2027</span></div>
+<div class="badge">ICLR 2027</div>
 <img src='images/smile.jpg' alt="SMILE distills conversation history for the current query before a larger model answers" width="100%">
 </div>
 </div>
@@ -79,13 +79,12 @@ SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
 - **Test-time scaling** lets us upgrade the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
-- Our **LongPersona-MME** benchmark doubles Persona-MME’s context length from **128K to 256K tokens**.
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'>
 <div class="paper-figure">
-<div class="paper-badges"><span class="badge">ICLR 2027</span></div>
+<div class="badge">ICLR 2027</div>
 <img src='images/trust.jpg' alt="Four types of questions in PersonaTrust, from general questions to those that cannot be answered" width="100%">
 </div>
 </div>
@@ -104,7 +103,8 @@ PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants
 
 <div class='paper-box'><div class='paper-box-image'>
 <div class="paper-figure">
-<div class="paper-badges"><span class="badge">NeurIPS 2026</span><span class="badge paper-topic">Concept-Centric</span></div>
+<div class="badge">NeurIPS 2026</div>
+<span class="paper-ribbon">Concept-Centric</span>
 <img src='images/tame-o.jpg' alt="TAME-O overview" width="100%">
 </div>
 </div>
@@ -123,7 +123,8 @@ PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants
 
 <div class='paper-box'><div class='paper-box-image'>
 <div class="paper-figure">
-<div class="paper-badges"><span class="badge">KDD 2026</span><span class="badge paper-topic">Concept-Centric</span></div>
+<div class="badge">KDD 2026</div>
+<span class="paper-ribbon">Concept-Centric</span>
 <img src='images/tame.jpg' alt="TAME overview" width="100%">
 </div>
 </div>

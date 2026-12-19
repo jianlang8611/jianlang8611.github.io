@@ -179,31 +179,61 @@ h1:before, .anchor:before {
 }
 
 .paper-figure {
+    position: relative;
     width: 100%;
     max-width: 400px;
 
     img {
         display: block;
     }
-}
-
-.paper-badges {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .2em;
 
     .badge {
-        position: static;
-        margin: 0;
-        padding: .1em .55em;
-        font-size: clamp(11px, 1.8vw, .8em);
+        top: 0;
+        left: 0;
         white-space: nowrap;
     }
+}
 
-    .paper-topic {
-        margin-left: auto;
-        background-color: #b42318;
+// A notched ribbon folded around the top-right edge of the figure.
+.paper-ribbon {
+    position: absolute;
+    top: .5em;
+    right: -.5em;
+    padding: 0 .75em 0 1.1em;
+    color: white;
+    font-size: .8em;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    isolation: isolate;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2));
+
+    &::before, &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        z-index: -1;
+    }
+
+    &::before {
+        inset: 0;
+        background: #b61e38;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%);
+    }
+
+    &::after {
+        top: 100%;
+        border-top: .45em solid #701126;
+        border-right: .5em solid transparent;
+    }
+}
+
+@media (min-width: 500px) and (max-width: 700px) {
+    .paper-figure .badge, .paper-ribbon {
+        font-size: 11px;
+    }
+    .paper-figure .badge {
+        padding: 0 .5em;
     }
 }
 
