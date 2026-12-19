@@ -52,7 +52,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
 
-- We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a persona MLLM assistant render the same T2I prompt as different users **imagine** it?
+- We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a personal MLLM assistant render the same T2I prompt as different users **imagine** it?
 - **VIMG-Bench** covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
 </div>
 </div>
