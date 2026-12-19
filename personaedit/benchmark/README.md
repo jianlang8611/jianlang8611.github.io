@@ -1,6 +1,6 @@
 # PersonaEdit benchmark data
 
-[Review all 100 personas](../human-evaluation/index.html). Current instruction version: **v3**. Join the two instruction layers on `persona_id` and `task_id`; image paths are relative to `benchmark/data/`.
+Current instruction version: **v3**. Join the two instruction layers on `persona_id` and `task_id`; image paths are relative to `benchmark/data/`.
 
 | Item | Count |
 | --- | ---: |
