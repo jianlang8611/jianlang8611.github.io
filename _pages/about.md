@@ -43,7 +43,7 @@ Feel free to contact me if you have any questions about my research or potential
 ### 🗓️💬 Long-Term Human-MLLM Interaction based Personalization
 {: .personalization-heading}
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon">Know Me</span><img src='images/vimg.jpg' style="--crop-ratio: 1388 / 715" alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon paper-ribbon--gold">Know Me</span><img src='images/vimg.jpg' style="--crop-ratio: 1388 / 715" alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
@@ -67,8 +67,8 @@ Feel free to contact me if you have any questions about my research or potential
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=q7gKctvQzh) \| <span class="paper-pending">**GitHub**</span>
 
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
-- **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
-- **Test-time scaling** upgrades the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
+- **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each personalized query. A frozen large MLLM reasons over it.
+- **Test-time personalization scaling** upgrades the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history**.
 </div>
 </div>
 
@@ -86,7 +86,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing the Open-World Personalization: Towards Open-Set Personalized MLLM Assistant](https://arxiv.org/abs/2611.14118)
@@ -100,7 +100,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/tame.jpg' style="--crop-ratio: 1598 / 592" alt="TAME overview" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><span class="paper-ribbon">Concept-Centric</span><img src='images/tame.jpg' style="--crop-ratio: 1598 / 592" alt="TAME overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
