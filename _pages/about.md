@@ -374,3 +374,10 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 
 # 💻 Internships
 - *2022.03 - 2022.06*, [Ruijie Networks](https://www.ruijie.com.cn/), Software Development Intern.
+
+# 🤝 Collaborators
+{: #collaborators}
+
+- **Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
+- **Research Partner**: [Rongpei Hong](https://rongpei.org/)
+- **Junior Colleagues**: Jietong Yao, [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
