@@ -10,10 +10,10 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am a first-year PhD student in a combined master's–PhD program in Software Engineering at the University of Electronic Science and Technology of China (UESTC), under the supervision of Prof [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ). Previously, I received Bachelor of Engineering degree from Fuzhou University. 
+I am a first-year PhD student in a combined master's–PhD program in Software Engineering at the University of Electronic Science and Technology of China (UESTC), under the supervision of Prof. [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ). Previously, I received a Bachelor of Engineering degree from Fuzhou University.
 
-My research mainly focuses on <strong>Robust & Personalized Multimodal Intelligence</strong> for <strong>non-ideal</strong> and <strong>dynamic</strong> real-world environments. I am enthusiastic about designing multimodal systems that remain robust under <strong>(1) non-ideal, imperfect inputs and environments</strong> (e.g., missing modalities, distribution shifts) and adaptive to <strong>(2) user-specific dynamics</strong> (e.g., MLLM personalization).
-I am also interested in understanding, detecting, and moderating <strong>user-generated multimodal content and videos</strong> on online platforms, with a focus on improving the <strong>generalization, robustness, and interpretability</strong> of detection models in dynamic real-world scenarios, while leveraging MLLMs and intelligent agents.
+My research mainly focuses on <strong>Personalized & Robust Multimodal Intelligence</strong> for <strong>non-ideal</strong> and <strong>dynamic</strong> real-world environments. I am enthusiastic about designing multimodal systems that work effectively under <strong>(1) user-specific dynamics</strong> (e.g., long-term MLLM personalization) and <strong>(2) non-ideal, imperfect inputs and environments</strong> (e.g., missing modalities, distribution shifts).
+Previously, I was also interested in understanding, detecting, and moderating <strong>user-generated multimodal content and videos</strong> on online platforms, with a focus on improving the <strong>generalization, robustness, and interpretability</strong> of detection models in dynamic real-world scenarios, while leveraging MLLMs and intelligent agents.
 
 <p class="research-focus">Recently, I have been particularly interested in <strong>analyzing the capabilities of personalized MLLM assistants in long-horizon interactions</strong> and <strong>enhancing these capabilities through post-training</strong>.</p>
   
@@ -35,6 +35,111 @@ Feel free to contact me if you have any questions about my research or potential
 <span class='anchor' id='-publications'></span>
 
 # 📝 Selected Publications (\*=Equal Contribution, †=Corresponding Author)
+
+## 🧑‍🦱 Personalized Multimodal Learning
+
+<div style="margin-top: 32px;"></div>
+
+### 🗓️💬 Long-Term Human-MLLM Interaction based Personalization
+
+<div class='paper-box'><div class='paper-box-image'>
+<div class="paper-figure">
+<div class="paper-badges"><span class="badge">ICLR 2027</span><span class="badge paper-topic">Know Me</span></div>
+<img src='images/vimg.jpg' alt="Two users receive different images from the same prompts based on their past conversations" width="100%">
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction
+
+**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou
+
+**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+
+- We are the first to define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term interactions help a model render the same T2I prompt as different users **imagine** it?
+- **VIMG-Bench**, the **first benchmark** for this task, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user.
+- **VIMGer** uses SFT and GRPO-style RL to teach unified multimodal models to visualize what users leave unsaid.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'>
+<div class="paper-figure">
+<div class="paper-badges"><span class="badge">ICLR 2027</span></div>
+<img src='images/smile.jpg' alt="SMILE distills conversation history for the current query before a larger model answers" width="100%">
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization
+
+**Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong, Fan Zhou
+
+**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+
+- **SMILE** is the first framework to **break the one-model-fits-all paradigm** in long-term MLLM personalization.
+- **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
+- **Test-time scaling** lets us upgrade the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
+- Our **LongPersona-MME** benchmark doubles Persona-MME’s context length from **128K to 256K tokens**.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'>
+<div class="paper-figure">
+<div class="paper-badges"><span class="badge">ICLR 2027</span></div>
+<img src='images/trust.jpg' alt="Four types of questions in PersonaTrust, from general questions to those that cannot be answered" width="100%">
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants
+
+[Rongpei Hong](https://rongpei.org), **Jian Lang**, Jietong Yao, Ting Zhong, Fan Zhou
+
+**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+
+- We are the first to define **Trustworthy MLLM Personalization**. Can an assistant create a **false sense of familiarity** over long-term interactions?
+- **PersonaTrust** is the **first benchmark** for this task. It tests whether assistants ground answers in user history, acknowledge missing evidence, and flag conflicting assumptions.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'>
+<div class="paper-figure">
+<div class="paper-badges"><span class="badge">NeurIPS 2026</span><span class="badge paper-topic">Concept-Centric</span></div>
+<img src='images/tame-o.jpg' alt="TAME-O overview" width="100%">
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+[TAMEing the Open-World Personalization: Towards Open-Set Personalized MLLM Assistant](https://arxiv.org/abs/2611.14118)
+
+[Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong, Fan Zhou
+
+**NeurIPS 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2611.14118) \| [**GitHub**](https://github.com/ronpay/TAME-O)
+
+- TAME-O, an extension of TAME that enables open-set personalization for MLLM assistants in open-world environments.
+
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'>
+<div class="paper-figure">
+<div class="paper-badges"><span class="badge">KDD 2026</span><span class="badge paper-topic">Concept-Centric</span></div>
+<img src='images/tame.jpg' alt="TAME overview" width="100%">
+</div>
+</div>
+<div class='paper-box-text' markdown="1">
+
+[TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
+
+[Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong†, Yong Wang, Fan Zhou
+
+**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME)
+
+- TAME, the first training-free and **state-aware** personalized Multimodal Large Multimodal Model assistant powered by double memories.
+</div>
+</div>
+
+<div style="margin-top: 32px;"></div>
 
 ## 🛡 Robust Multimodal Learning
 
@@ -153,41 +258,6 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 <div style="margin-top: 32px;"></div>
 
-
-## 🧑‍🦱 Personalized Multimodal Learning
-
-<div style="margin-top: 32px;"></div>
-
-### 🧏 Long-Context MLLM Personalized Understanding
-
-<div class='paper-box'><div class='paper-box-image'><div class="badge">NeurIPS 2026</div><img src='images/tame-o.jpg' alt="TAME-O overview" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-
-[TAMEing the Open-World Personalization: Towards Open-Set Personalized MLLM Assistant]()
-
-[Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong, Fan Zhou
-
-**NeurIPS 2026** \| **CCF A** \| [**PDF**]() \| [**Github**]()
-
-- TAME-O, an extension of TAME that enables open-set personalization for MLLM assistants in open-world environments.
-
-</div>
-</div>
-
-<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/tame.jpg' alt="sym" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-
-[TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
-
-[Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong†, Yong Wang, Fan Zhou
-
-**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME) 
-
-- TAME, the first training-free and **state-aware** personalized Multimodal Large Multimodal Model assistant powered by double memories.
-</div>
-</div>
-
-<div style="margin-top: 32px;"></div>
 
 ## 🎥 Video Analysis & Detection
 
