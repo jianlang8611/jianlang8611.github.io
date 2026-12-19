@@ -136,6 +136,10 @@
         img {
             width: 100%;
             height: auto;
+            // Anchor the bottom so a shorter display ratio trims only top whitespace.
+            aspect-ratio: var(--crop-ratio, auto);
+            object-fit: cover;
+            object-position: bottom;
         }
     }
     
@@ -207,24 +211,4 @@ h1:before, .anchor:before {
 
 .paper-pending {
     color: #68717a;
-}
-
-.vimg-byline {
-    container-type: inline-size;
-}
-
-.vimg-authors {
-    strong, a { transition: none; }
-    transition: none;
-    display: block;
-    font-size: clamp(7px, 2.47cqi, 1em);
-    white-space: nowrap;
-}
-
-@container (max-width: 490px) {
-    .vimg-authors {
-        font-size: 3.07cqi;
-        transform: scaleX(.8);
-        transform-origin: left;
-    }
 }

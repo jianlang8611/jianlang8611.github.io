@@ -43,22 +43,21 @@ Feel free to contact me if you have any questions about my research or potential
 ### 🗓️💬 Long-Term Human-MLLM Interaction based Personalization
 {: .personalization-heading}
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon">Know Me</span><img src='images/vimg.jpg' alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><span class="paper-ribbon">Know Me</span><img src='images/vimg.jpg' style="--crop-ratio: 1388 / 715" alt="Two users receive different images from the same prompts based on their past conversations" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
 
-<span class="vimg-authors">**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou</span>
-{: .vimg-byline}
+**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou
 
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
 
 - We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a persona MLLM assistant render the same T2I prompt as different users **imagine** it?
-- **VIMG-Bench**, the **first benchmark**, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
+- **VIMG-Bench** covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><img src='images/smile.jpg' alt="SMILE distills conversation history for the current query before a larger model answers" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><img src='images/smile.jpg' style="--crop-ratio: 1218 / 700" alt="SMILE distills conversation history for the current query before a larger model answers" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization](https://openreview.net/pdf?id=q7gKctvQzh)
@@ -101,7 +100,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/tame.jpg' alt="TAME overview" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/tame.jpg' style="--crop-ratio: 1598 / 592" alt="TAME overview" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [TAMEing Long Contexts in Personalization: Towards Training-Free and State-Aware MLLM Personalized Assistant](https://www.arxiv.org/abs/2512.21616)
@@ -122,7 +121,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 ### 🧩 Robust Against Missing Modalities
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">ICML 2026</div><img src='images/aoept.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">ICML 2026</div><img src='images/aoept.jpg' style="--crop-ratio: 1832 / 799" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [AOEPT: Breaking the Implicit Modality-Reduction Bottleneck in Modality Missing Prompt Tuning](https://arxiv.org/abs/2605.24816)
@@ -152,7 +151,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2025</div><img src='images/ragpt.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2025</div><img src='images/ragpt.jpg' style="--crop-ratio: 1858 / 766" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Retrieval-Augmented Dynamic Prompt Tuning for Incomplete Multimodal Learning](https://doi.org/10.1609/aaai.v39i17.33984)
@@ -186,7 +185,7 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2026</div><img src='images/scanner.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2026</div><img src='images/scanner.jpg' style="--crop-ratio: 2062 / 851" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Shedding the Facades, Connecting the Domains: Detecting Shifting Multimodal Hate Video with Test-Time Adaptation](https://www.arxiv.org/abs/2602.00132)
@@ -204,7 +203,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 ### 🪙 Robust Against Data / Label Scarcity
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/alarm.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/alarm.jpg' style="--crop-ratio: 2126 / 896" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [From Shallow Humor to Metaphor: Towards Label-Free Harmful Meme Detection via LMM Agent Self-Improvement](https://www.arxiv.org/abs/2512.21598) 
@@ -236,7 +235,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 ## 🎥 Video Analysis & Detection
 
-<div class='paper-box'><div class='paper-box-image'> <div class="badge">ACL 2026</div><img src='images/leaf.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'> <div class="badge">ACL 2026</div><img src='images/leaf.jpg' style="--crop-ratio: 1678 / 980" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [LEAF: Towards Lightweight Explainable Hateful Video Detection via Self-Grounding CoT Guided Stage-Wise Distillation]()
@@ -280,7 +279,7 @@ Kaiju Li, [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Wu†, Fan Zho
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">WWW 2025</div><img src='images/exmrd.jpg' alt="sym" width="100%"></div>
+<div class='paper-box'><div class='paper-box-image'><div class="badge">WWW 2025</div><img src='images/exmrd.jpg' style="--crop-ratio: 1846 / 759" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
 [Following Clues, Approaching the Truth: Explainable Micro-Video Rumor Detection via Chain-of-Thought Reasoning](https://dl.acm.org/doi/10.1145/3696410.3714559)
