@@ -51,11 +51,11 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 <div class='paper-box-text' markdown="1">
 
-Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction
+[Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
 
 - We are the first to define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term interactions help a model render the same T2I prompt as different users **imagine** it?
 - **VIMG-Bench**, the **first benchmark** for this task, covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user.
@@ -70,11 +70,11 @@ Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human
 </div>
 <div class='paper-box-text' markdown="1">
 
-SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization
+[SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization](https://openreview.net/pdf?id=q7gKctvQzh)
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=q7gKctvQzh) \| <span class="paper-pending">**GitHub**</span>
 
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
@@ -90,11 +90,11 @@ SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization
 </div>
 <div class='paper-box-text' markdown="1">
 
-PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants
+[PersonaTrust: Benchmarking Trustworthy Personalized MLLM Assistants](https://openreview.net/pdf?id=fRIys2GjMw)
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jietong Yao, Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=fRIys2GjMw) \| <span class="paper-pending">**GitHub**</span>
 
 - We are the first to define **Trustworthy MLLM Personalization**. Can an assistant create a **false sense of familiarity** over long-term interactions?
 - **PersonaTrust** is the **first benchmark** for this task. It tests whether assistants ground answers in user history, acknowledge missing evidence, and flag conflicting assumptions.
