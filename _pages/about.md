@@ -95,8 +95,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 **NeurIPS 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2611.14118) \| [**GitHub**](https://github.com/ronpay/TAME-O)
 
-- **TAME-O** is the **first long-context MLLM assistant for open-set personalization**.
-- **LCMP-O** builds on LCMP by challenging assistants to tell new concepts apart from familiar lookalikes.
+- **TAME-O** is the **first long-context, concept-centric MLLM assistant for open-set concept personalization**. Its **Concept Reconciliation Skill (CR Skill)** makes this possible.
+- The **LCMP-O benchmark** extends LCMP by testing whether assistants can distinguish new concepts from visually similar known ones.
 
 </div>
 </div>
@@ -110,8 +110,8 @@ Feel free to contact me if you have any questions about my research or potential
 
 **KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME)
 
-- **TAME** is the **first training-free, state-aware** personalized MLLM assistant. It uses separate memories for short-term events and lasting traits.
-- **LCMP** is the **first benchmark for long-context MLLM personalization**. It tests how well assistants track changes over time.
+- **TAME** is the **first concept-centric, long-context** personalized MLLM assistant. Its memory separates short-term events from lasting traits for each concept.
+- **LCMP** is the **first benchmark for long-context MLLM personalization**.
 </div>
 </div>
 
