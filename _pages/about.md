@@ -378,6 +378,6 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 # 🤝 Collaborators
 {: #collaborators}
 
-- **Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
+- **PhD Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
 - **Research Partner**: [Rongpei Hong](https://rongpei.org/)
 - **Junior Colleagues**: Jietong Yao, [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
