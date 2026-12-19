@@ -76,7 +76,7 @@ SMILE: Small-Large Collaboration for Efficient Long-Term MLLM Personalization
 
 **ICLR 2027** \| **CCF A** \| <span class="paper-pending">**PDF** \| **GitHub**</span>
 
-- **SMILE** is the **first disruptive framework** to break the **one-model-fits-all paradigm** in long-term MLLM personalization.
+- **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each query. A frozen large MLLM reasons over it.
 - **Test-time scaling** lets us upgrade the reasoning model while (1) reusing the small MLLM without retraining and (2) passing just **2.6% of the history** on average.
 - Our **LongPersona-MME** benchmark doubles Persona-MME’s context length from **128K to 256K tokens**.
