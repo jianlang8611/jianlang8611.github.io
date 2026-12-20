@@ -50,7 +50,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, Jietong Yao, Hanting Shen, Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span> \| <button type="button" class="paper-bib" data-bib="vimg">Bib</button>
 
 - We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a personal MLLM assistant render the same T2I prompt as different users **imagine** it?
 - **VIMG-Bench** covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
@@ -64,7 +64,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=q7gKctvQzh) \| <span class="paper-pending">**GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=q7gKctvQzh) \| <span class="paper-pending">**GitHub**</span> \| <button type="button" class="paper-bib" data-bib="smile">Bib</button>
 
 - **SMILE** is the **first disruptive framework** to replace the one-model-fits-all paradigm with **small–large model collaboration** for long-term MLLM personalization.
 - **Store Long, Read Smart, Reason Large.** A small MLLM distills the relevant history for each personalized query. A frozen large MLLM reasons over it.
@@ -79,7 +79,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jietong Yao, Ting Zhong, Fan Zhou
 
-**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=fRIys2GjMw) \| <span class="paper-pending">**GitHub**</span>
+**ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=fRIys2GjMw) \| <span class="paper-pending">**GitHub**</span> \| <button type="button" class="paper-bib" data-bib="personatrust">Bib</button>
 
 - We are the first to define **Trustworthy MLLM Personalization**. Can an assistant create a **false sense of familiarity** over long-term interactions?
 - **PersonaTrust** is the **first benchmark** for this task. It tests whether assistants ground answers in user history, acknowledge missing evidence, and flag conflicting assumptions.
@@ -93,7 +93,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong, Fan Zhou
 
-**NeurIPS 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2611.14118) \| [**GitHub**](https://github.com/ronpay/TAME-O)
+**NeurIPS 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2611.14118) \| [**GitHub**](https://github.com/ronpay/TAME-O) \| <button type="button" class="paper-bib" data-bib="tame-o">Bib</button>
 
 - **TAME-O** is the **first long-context, concept-centric MLLM assistant for open-set concept personalization**. Its **Concept Reconciliation Skill (CR Skill)** makes this possible.
 - The **LCMP-O benchmark** extends LCMP by testing whether assistants can distinguish new concepts from visually similar known ones.
@@ -108,7 +108,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Ting Zhong†, Yong Wang, Fan Zhou
 
-**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME)
+**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/pdf/2512.21616) \| [**Github**](https://github.com/ronpay/TAME) \| <button type="button" class="paper-bib" data-bib="tame">Bib</button>
 
 - **TAME** is the **first concept-centric, long-context** personalized MLLM assistant. Its memory separates short-term events from lasting traits for each concept.
 - **LCMP** is the **first benchmark for long-context MLLM personalization**.
@@ -130,7 +130,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong†, Fan Zhou
 
-**ICML 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2605.24816) \| [**Project**](https://jianlang.org/projects/aoept) \| [**Github**](https://github.com/Jian-Lang/AOEPT) 
+**ICML 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2605.24816) \| [**Project**](https://jianlang.org/projects/aoept) \| [**Github**](https://github.com/Jian-Lang/AOEPT) \| <button type="button" class="paper-bib" data-bib="aoept">Bib</button>
 
 - The **Implicit Modality-Reduction (IMR) bottleneck** in existing modality-missing prompt-tuning methods, and a new metric **Normalized Missing-modality Mutual Information (NM2I)** quantifies IMR.
 - A minimalist **Modal-Contextualized Prompting** method (**AOEPT**) breaks IMR.
@@ -145,7 +145,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Zhangtao Cheng, Ting Zhong, Yong Wang, Fan Zhou†
 
-**KDD 2025** \| **CCF A** \| [**PDF**](/papers/REDEEM.pdf) \| [**Github**](https://github.com/Jian-Lang/REDEEM) 
+**KDD 2025** \| **CCF A** \| [**PDF**](/papers/REDEEM.pdf) \| [**Github**](https://github.com/Jian-Lang/REDEEM) \| <button type="button" class="paper-bib" data-bib="redeem">Bib</button>
 
 - REDEEM, the extension work of our RAGPT.
 - Proposing a **retrieval-guided conditional generation** paradigm for enhancing the **modality-missing robustness** of pre-trained Multimodal Transformer.
@@ -160,7 +160,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**\*, Zhangtao Cheng\*, Ting Zhong, Fan Zhou†
 
-**AAAI 2025** \| **CCF A** \| [**PDF**](/papers/RAGPT.pdf) \| [**Github**](https://github.com/Jian-Lang/RAGPT) \|
+**AAAI 2025** \| **CCF A** \| [**PDF**](/papers/RAGPT.pdf) \| [**Github**](https://github.com/Jian-Lang/RAGPT) \| <button type="button" class="paper-bib" data-bib="ragpt">Bib</button> \|
 [![](https://img.shields.io/github/stars/Jian-Lang/RAGPT?style=social&label=RAGPT%20Stars)](https://github.com/Jian-Lang/RAGPT) 
 
 
@@ -179,7 +179,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong, Yong Wang, Fan Zhou†
 
-**KDD 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2601.11981) \| [**Github**](https://github.com/Jian-Lang/RADAR) 
+**KDD 2026** \| **CCF A** \| [**PDF**](https://arxiv.org/pdf/2601.11981) \| [**Github**](https://github.com/Jian-Lang/RADAR) \| <button type="button" class="paper-bib" data-bib="radar">Bib</button>
 
 - RADAR, the first work to achieves the **test-time adaptation** of the Fake News Video Detection, 
 - Enabling fast adaptation to evolving news videos with **shifting topic-level distributions** in the dynamic world.
@@ -194,7 +194,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†, Qiang Gao, Yong Wang, Leiting Chen, Fan Zhou
 
-**AAAI 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/abs/2602.00132) \| [**Github**](https://github.com/Jolieresearch/SCANNER) \| <span style="color:red;"><strong>Oral</strong></span>
+**AAAI 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/abs/2602.00132) \| [**Github**](https://github.com/Jolieresearch/SCANNER) \| <button type="button" class="paper-bib" data-bib="scanner">Bib</button> \| <span style="color:red;"><strong>Oral</strong></span>
 
 - SCANNER, the first **test-time adaptation** framework tailored for distribution shifting hate video detection.
 </div>
@@ -213,7 +213,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Ting Zhong, Leiting Chen, Qiang Gao, Fan Zhou†
 
 
-**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/abs/2512.21598) \| [**Github**](https://github.com/Jian-Lang/ALARM) \| <span style="color:red;"><strong>Oral</strong></span>
+**KDD 2026** \| **CCF A** \| [**PDF**](https://www.arxiv.org/abs/2512.21598) \| [**Github**](https://github.com/Jian-Lang/ALARM) \| <button type="button" class="paper-bib" data-bib="alarm">Bib</button> \| <span style="color:red;"><strong>Oral</strong></span>
 
 - ALARM, the first **label-free** harmful meme detection framework powered by LMM self-improvement
 - Enabling **prompt and robust adaptation** to **evolving topics and themes** of harmful web memes.
@@ -226,7 +226,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 [Rongpei Hong](https://rongpei.org)\*, **Jian Lang**\*, Ting Zhong, Fan Zhou†
 
-**ICCV 2025** \| **CCF A** \| [**PDF**](/papers/CRAVE.pdf) \| [**Github**](https://github.com/ronpay/CRAVE)
+**ICCV 2025** \| **CCF A** \| [**PDF**](/papers/CRAVE.pdf) \| [**Github**](https://github.com/ronpay/CRAVE) \| <button type="button" class="paper-bib" data-bib="crave">Bib</button>
 
 - CRAVE, a novel **cross-domain retrieval augmentation** framework that transfers knowledge from resource-rich image-text domain to enhance malicious video detection with scarce training data.
 </div>
@@ -244,7 +244,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Meihui Zhong, Kaiju Li, Ting Zhong, Qiang Gao, Fan Zhou† 
 
-**ACL 2026 Findings** \| [**PDF**](/papers/LEAF.pdf) \| [**Github**](https://github.com/Jian-Lang/LEAF) 
+**ACL 2026 Findings** \| [**PDF**](/papers/LEAF.pdf) \| [**Github**](https://github.com/Jian-Lang/LEAF) \| <button type="button" class="paper-bib" data-bib="leaf">Bib</button>
 
 - LEAF, the first lightweight while explainable hateful video detection framework powered by SG-CoT guided MLLM distillation.
 </div>
@@ -259,7 +259,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 Kaiju Li, [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Wu†, Fan Zhou†, Jingkuan Song
 
 
-**TCSVT 2026** \| **CAS Q1 Top** \| [**PDF**](/papers/MATCH.html)
+**TCSVT 2026** \| **CAS Q1 Top** \| [**PDF**](/papers/MATCH.html) \| <button type="button" class="paper-bib" data-bib="match">Bib</button>
 
 - MATCH, a novel multiple LMM agent collaboration framework for interpretable hate video detection.
 </div>
@@ -274,7 +274,7 @@ Kaiju Li, [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Wu†, Fan Zho
 **Jian Lang**, [Rongpei Hong](https://rongpei.org), Jin Xu, Yili Li, Xovee Xu, Fan Zhou†
 
 
-**WWW 2025** \| **CCF A** \| [**PDF**](/papers/MoRE.pdf) \| [**Github**](https://github.com/Jian-Lang/MoRE) 
+**WWW 2025** \| **CCF A** \| [**PDF**](/papers/MoRE.pdf) \| [**Github**](https://github.com/Jian-Lang/MoRE) \| <button type="button" class="paper-bib" data-bib="more">Bib</button>
 
 - MoRE, a novel **mixture of retrieval-augmented multimodal experts** framework to enhance hate video detection.
 </div>
@@ -288,7 +288,7 @@ Kaiju Li, [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Wu†, Fan Zho
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Xu, Zhangtao Cheng, Ting Zhong†, Fan Zhou
 
-**WWW 2025** \| **CCF A** \| [**PDF**](/papers/ExMRD.pdf) \| [**Github**](https://github.com/ronpay/ExMRD) 
+**WWW 2025** \| **CCF A** \| [**PDF**](/papers/ExMRD.pdf) \| [**Github**](https://github.com/ronpay/ExMRD) \| <button type="button" class="paper-bib" data-bib="exmrd">Bib</button>
 
 - ExMRD, the first **explainable fake news video detection** framework powered by the Chain-of-Thought Reasoning.
 </div>
@@ -301,7 +301,7 @@ Kaiju Li, [Rongpei Hong](https://rongpei.org), **Jian Lang**, Jin Wu†, Fan Zho
 
 Yili Li, **Jian Lang**, [Rongpei Hong](https://rongpei.org), Qing Chen, Zhangtao Cheng, Jia Chen, Ting Zhong, Fan Zhou†
 
-**ICME 2025** \| **CCF B** \| [**PDF**](/papers/REAL.pdf) \| [**Github**](https://github.com/Jian-Lang/REAL) \| [![](https://img.shields.io/github/stars/Jian-Lang/REAL?style=social&label=REAL%20Stars)](https://github.com/Jian-Lang/REAL)
+**ICME 2025** \| **CCF B** \| [**PDF**](/papers/REAL.pdf) \| [**Github**](https://github.com/Jian-Lang/REAL) \| <button type="button" class="paper-bib" data-bib="real">Bib</button> \| [![](https://img.shields.io/github/stars/Jian-Lang/REAL?style=social&label=REAL%20Stars)](https://github.com/Jian-Lang/REAL)
 
 - REAL, a novel model-agnostic framework that generates **manipulation-aware representations** to enhance existing methods in detecting fake news videos with only subtle modifications to the original authentic ones.
 </div>
@@ -315,7 +315,7 @@ Yili Li, **Jian Lang**, [Rongpei Hong](https://rongpei.org), Qing Chen, Zhangtao
 
 Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zhou
 
-**SIGIR 2024 Short** \| [**PDF**](/papers/MMRA.pdf) \|  [**Github**](https://github.com/ICDM-UESTC/MMRA) \|
+**SIGIR 2024 Short** \| [**PDF**](/papers/MMRA.pdf) \|  [**Github**](https://github.com/ICDM-UESTC/MMRA) \| <button type="button" class="paper-bib" data-bib="mmra">Bib</button> \|
 [![](https://img.shields.io/github/stars/ICDM-UESTC/MMRA?style=social&label=MMRA%20Stars)](https://github.com/ICDM-UESTC/MMRA)
 
 
@@ -381,3 +381,5 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 - **PhD Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
 - **Research Partner**: [Rongpei Hong](https://rongpei.org/)
 - **Junior Colleagues**: Jietong Yao, [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
+
+{% include paper-tools.html %}

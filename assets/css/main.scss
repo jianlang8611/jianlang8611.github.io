@@ -215,3 +215,77 @@ h1:before, .anchor:before {
 .paper-pending {
     color: #68717a;
 }
+
+.paper-bib, .figure-zoom, #paper-popup button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.paper-bib {
+    color: $link-color;
+    font-weight: bold;
+    &:hover { text-decoration: underline; }
+}
+
+.figure-zoom {
+    width: 100%;
+    cursor: zoom-in;
+    img { display: block; }
+}
+
+#paper-popup {
+    position: absolute;
+    inset: auto;
+    max-width: 94vw;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d9e0e7;
+    border-radius: 10px;
+    box-shadow: 0 6px 28px rgba(20, 40, 60, .18);
+    background: white;
+    color: #25394e;
+    font-size: 14px;
+
+    .bib-panel { width: 92vw; max-width: 460px; }
+    .bib-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+    }
+    .bib-copy {
+        margin-left: auto;
+        padding: 4px 12px;
+        border-radius: 5px;
+        background: #00369f;
+        color: white;
+    }
+    .bib-close { font-size: 22px; color: #586574; width: 26px; }
+    pre {
+        margin: 0;
+        padding: 12px;
+        max-height: clamp(96px, 28vh, 190px);
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f5f7fa;
+        color: inherit;
+        font: 12px/1.5 monospace;
+    }
+    .figure-preview {
+        cursor: zoom-out;
+        vertical-align: top;
+        img {
+            display: block;
+            width: 650px;
+            max-width: none;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+    }
+}
