@@ -48,7 +48,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Know Me to Draw Me: Towards Personalized Visual Imagination from Long-Term Human–MLLM Assistant Interaction](https://openreview.net/pdf?id=YMruyGtNUV)
 
-**Jian Lang**, [Rongpei Hong](https://rongpei.org), Zijun Wang, [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), Hanting Shen, Ting Zhong, Fan Zhou
+**Jian Lang**, [Rongpei Hong](https://rongpei.org), [Zijun Wang](https://github.com/Mikewangzi), [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), Hanting Shen, Ting Zhong, Fan Zhou
 
 **ICLR 2027** \| **CCF A** \| [**PDF**](https://openreview.net/pdf?id=YMruyGtNUV) \| <span class="paper-pending">**GitHub**</span> \| <button type="button" class="paper-bib" data-bib="vimg">Bib</button>
 
@@ -380,6 +380,6 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 
 - **PhD Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
 - **Research Partner**: [Rongpei Hong](https://rongpei.org/)
-- **Junior Students I Mentor**: Zijun Wang, [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
+- **Junior Students I Mentor**: [Zijun Wang](https://github.com/Mikewangzi), [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
 
 {% include paper-tools.html %}
