@@ -380,6 +380,6 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 
 - **PhD Advisor**: [Fan Zhou](https://scholar.google.com/citations?user=Ihj2Rw8AAAAJ)
 - **Research Partner**: [Rongpei Hong](https://rongpei.org/)
-- **Junior Colleagues**: Zijun Wang, [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
+- **Junior Students I Mentor**: Zijun Wang, [Jietong Yao](https://scholar.google.com/citations?user=gHaLDacAAAAJ&hl=zh-CN), [Jiao Li](https://scholar.google.com/citations?user=_jMDXUsAAAAJ&hl=zh-CN)
 
 {% include paper-tools.html %}
