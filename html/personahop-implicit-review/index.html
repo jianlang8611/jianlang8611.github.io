@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PersonaHop · 审核指南</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="index.html">PersonaHop</a>
+    <span>人工审核 <span class="slash">/</span> 隐式多跳问答</span>
+    <a class="right" href="#reviewer-form">填写姓名 ↓</a>
+  </div></header>
+  <main class="wrap layout">
+    <div class="guide">
+      <div class="eyebrow">REVIEW GUIDE</div>
+      <h1>如何审核一道多跳问题？</h1>
+      <p class="intro">读完人物画像后，先看用户怎么问，再看每一步能否推出下一步。</p>
+      <section class="panel example">
+        <div class="section-line"><h2>怎么区分隐性和显性？</h2><span class="badge">示例 · 不计入审核</span></div>
+        <p>隐性的标准是<strong>提问句本身不能断句</strong>：不能把它自然拆成几条独立的查询或操作指令。整段话可以有不提供解题线索的前言，不要只数标点。</p>
+        <div class="contrast good">
+          <b>隐性</b>
+          <div><strong lang="en">What city does Alice’s husband work in?</strong>
+            <p>Alice 的丈夫在哪个城市工作？</p></div>
+        </div>
+        <div class="flow" aria-label="推理过程">
+          <div><small>01　Alice 的丈夫</small><strong>Bob</strong></div>
+          <div><small>02　Bob 负责的部门</small><strong>设计部</strong></div>
+          <div><small>03　设计部办公地点</small><strong>纽约</strong></div>
+        </div>
+        <p>这里需要三步，但用户只问一个地点。“我第一位钢琴老师的导师在哪儿教课？”也算隐性。嵌套关系不等于分步指令。</p>
+        <div class="contrast bad">
+          <b>显性</b>
+          <div><strong lang="en">Find Alice’s husband, identify his department, then tell me which city it’s in.</strong>
+            <p>查出 Alice 的丈夫是谁 <em>｜</em> 确认他负责的部门 <em>｜</em> 告诉我部门在哪座城市。</p></div>
+        </div>
+        <p>虽然只有一句话，却明确要求分步执行。选“否”后，像上面这样用 <strong>｜</strong> 标出断点，或指出哪段话把中间步骤说了出来。不要因此直接判链条不成立。</p>
+      </section>
+      <section class="panel checklist">
+        <h2>审核时要检查什么？</h2>
+        <ol>
+          <li><h3>人物画像</h3><p>核对基础信息和扩充事实。发现矛盾、不真实或不合适之处，选“有”并写明原因。</p></li>
+          <li><h3>题面是否机器味重？</h3><p>只评英文题面，不评系统生成的逐跳说明。生硬、模板化或不像真人会问，就选“是”，用自然英文重写，保留原意、线索和答案范围，不增加解题提示。</p>
+            <div class="rewrite-example"><span>生硬</span><span lang="en">What is the designated return location for my borrowed novel?</span><span>改写</span><span lang="en">Where should I return the novel I borrowed?</span></div>
+          </li>
+          <li><h3>题面是否为隐性链条？</h3><p>按上面的断句标准判断。机器味和隐性分开评；只看新版题面，不把附带的图片、列表或旧版题面当作问句。</p></li>
+          <li><h3>每一跳和最终答案</h3><p>点击证据核对每一步，答案不对就写出纠正。最后再单独核对最终答案，确认范围、顺序和完整性都符合要求。</p></li>
+          <li><h3>整条链是否成立？</h3><p>上一跳的结果必须决定下一跳的输入或检索目标。若只是并列信息，在对应两跳间勾选问题并写明如何纠正。能跳过某一步，或跳数不合理，也应选“不成立”并说明。</p>
+            <details><summary>对照示例：什么时候算绕过了一跳？</summary>
+              <p>个人记录说我选了晨光杯。活动列表写着晨光杯 6 月 12 日截止，星夜杯 6 月 20 日截止。</p>
+              <p><strong>成立：</strong>“我选的摄影比赛哪天截止报名？”先从个人记录确定比赛名，再查列表得到 6 月 12 日。</p>
+              <p><strong>不成立：</strong>“晨光杯哪天截止报名？”题面给出了比赛名，不看个人记录也能回答。标记第 1 → 2 跳，建议把“晨光杯”换成“我选的摄影比赛”。这个问句仍是隐性的。</p>
+            </details>
+          </li>
+        </ol>
+        <div class="legend"><span class="source P">P</span> 个人知识 <span class="source W">W</span> 世界知识 <span class="source C">C</span> 当前材料</div>
+        <p class="fine">历史图片若尚未生成，请根据标注的图像字段核对。当前图片可点击放大。</p>
+      </section>
+    </div>
+    <aside class="panel rail start" id="start">
+      <div class="eyebrow">YOUR REVIEW</div>
+      <h2>开始审核</h2>
+      <p id="scope">每人一页，按顺序审核。</p>
+      <form id="reviewer-form">
+        <label for="reviewer-name">审核人姓名 <span class="fine">必填</span></label>
+        <input id="reviewer-name" name="reviewer" autocomplete="name" maxlength="100" required placeholder="请输入姓名">
+        <button class="primary" type="submit" id="enter">进入第 1 位 →</button>
+      </form>
+      <p class="fine" id="progress-note">每页完成后点“保存并下一页”。最后一页完成后统一导出。</p>
+      <div class="backups">
+        <button id="human-import">恢复审核 JSON</button>
+        <input type="file" id="human-import-file" accept=".json,.jsonl,application/json" hidden>
+        <button id="human-export-all">导出整体进度</button>
+      </div>
+      <p class="message" role="status" id="message"></p>
+      <p class="fine">进度仅保存在当前浏览器，不会自动上传。换设备前请导出 <strong id="filename-preview">姓名.json</strong>，再用相同姓名恢复。</p>
+    </aside>
+  </main>
+</body>
+</html>
