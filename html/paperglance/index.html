@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PaperGlance · AI 研究风向</title>
+  <link rel="stylesheet" href="style.css?v=845cff24ea">
+  <script defer src="weeks.js?v=2ff5f24771"></script>
+  <script defer src="art.js?v=4a7761a9a3"></script>
+  <script defer src="app.js?v=ec59ac5d99"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./index.html" aria-label="PaperGlance 首页">
+      <svg viewBox="0 0 40 25" width="43" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 5H4V3H17V5H23V3H36V5H40V9H38V18H35V21H23V18H21V11H19V18H17V21H5V18H2V9H0ZM6 8V16H15V8ZM25 8V16H34V8Z"/><path fill="#ff6a30" d="M8 9h3v3H8zm19 0h3v3h-3z"/></svg>
+      PaperGlance
+    </a>
+    <div class="actions">
+      <button id="compact" aria-pressed="false" title="切换为紧凑视图"><span data-icon="list"></span><span id="compactText">速览</span></button>
+      <button id="saved" aria-label="我的收藏"><span data-icon="bookmark"></span>收藏<span id="count"></span></button>
+      <i></i>
+      <button id="theme" aria-label="切换深色模式"><span data-icon="moon"></span></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="heading">
+      <div class="title"><h1><span id="period">本周 AI 研究风向</span></h1>
+        <label class="date"><span data-icon="calendar"></span><span id="range"></span><span data-icon="down"></span><select aria-label="切换周次" id="week"></select></label>
+      </div>
+      <div class="options">
+      <label class="date order"><span id="orderText">精选优先</span><span data-icon="down"></span><select aria-label="排列顺序" id="order"><option value="pick">精选优先</option><option value="votes">按赞数排序</option></select></label>
+      <div class="modes" role="group" aria-label="阅读模式">
+        <button aria-pressed="true" id="domains"><span data-icon="grid"></span>研究方向<span id="domainsCount"></span></button>
+        <button aria-pressed="false" id="methods"><span data-icon="bulb"></span>技术范式<span id="methodsCount"></span></button>
+      </div>
+      </div>
+    </section>
+    <section class="grid" id="cards" aria-live="polite" aria-label="本周研究热点"></section>
+    <footer><button id="about"><span>🤗</span> Hugging Face 周榜 <span data-icon="info"></span></button><span id="totals"></span><button id="list" aria-haspopup="dialog"></button></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="modal-title"><div class="sheet"><button class="close" aria-label="关闭" autofocus><span data-icon="close"></span></button><div id="content"></div></div></dialog>
+</body>
+</html>
