@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PersonaHop · 分支推理审核 · 200 题</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="index.html">PersonaHop</a>
+    <span>人工审核 <span class="slash">/</span> 分支推理 · 200 题</span>
+    <a class="right" href="#reviewer-form">填写姓名 ↓</a>
+  </div></header>
+  <main class="wrap layout">
+    <div class="guide">
+      <div class="eyebrow">BRANCH REVIEW　/　200 题</div>
+      <h1>如何审核分支推理题？</h1>
+      <p class="intro">每位用户有 2 道题。先看英文提问是否自然，再检查两条分支是不是都用得上。</p>
+      <section class="panel example">
+        <div class="section-line"><h2>提问句能自然断开吗？</h2><span class="badge">教学示例 · 不计入审核</span></div>
+        <p><strong>隐性</strong>指提问句本身不能自然拆成几条独立的查询或操作指令。判断时只看提问句，忽略不提供解题线索的前言。标点数量和嵌套关系都不能单独决定结果。</p>
+        <div class="contrast good"><b>隐性</b>
+          <div><strong lang="en">Which window has my usual coffee at rehearsal?</strong>
+            <p>排练时我常点的咖啡在哪个窗口取？</p></div>
+        </div>
+        <div class="branch-map">
+          <div class="branch-pair"><div><small>① P · 常点的咖啡</small><strong>燕麦拿铁</strong></div>
+          <div><small>② P · 排练地点</small><strong>河畔剧场</strong></div></div>
+          <div class="arrows" aria-hidden="true"><span>↘</span><span>↙</span></div>
+          <div class="branch-single"><small>③ C · 当天取餐表</small><strong>河畔剧场的燕麦拿铁在 6 号窗口取</strong></div>
+        </div>
+        <p>用户只问取餐地点。取餐表按饮品和排练场地分配窗口，只知道其中一项还无法确定窗口。这两个个人事实可以各自查到。</p>
+        <div class="contrast bad"><b>显性</b>
+          <div><strong lang="en">Look up my usual coffee and check where I rehearse before telling me which pickup window to use.</strong>
+            <p>查我常点的咖啡 <em>｜</em> 确认排练地点 <em>｜</em> 告诉我去哪个窗口。</p></div>
+        </div>
+        <p>这句没有逗号，仍然把步骤说了出来。选“否 · 显性”后，请用 <strong>｜</strong> 标出断点或写明暴露了哪一步。显性和链条是否成立要分开判断。</p>
+      </section>
+      <section class="panel example">
+        <h2>三种结构怎么核对？</h2>
+        <div class="legend"><span class="source P">P</span>个人知识 <span class="source C">C</span>当前材料 <span class="source W">W</span>世界知识</div>
+        <div class="structure"><b>(P, P) → C<small>90 题</small></b><p>两个个人事实一起决定材料中的答案。像上面的取餐题，分别遮住一条事实，看还能否唯一确定窗口。</p></div>
+        <div class="structure"><b>(P, P) → W<small>60 题</small></b><p>用同一条公共知识或规则处理两个个人事实。例如，两件行李分别有多重，决定按公共换算规则得出的总磅数。</p></div>
+        <div class="structure"><b>C → (P, P)<small>50 题</small></b><p>同一份材料先确定目标，两条个人记录各回答一项。例如，通知确定今天由哪家社团值班，个人记录分别给出联系人和交接地点。两项都要核对，并与材料中的栏位一一对应。</p></div>
+      </section>
+      <section class="panel checklist">
+        <h2>审核时要检查什么？</h2>
+        <ol>
+          <li><h3>人物画像</h3><p>核对基础信息和扩充事实。发现矛盾、不真实或不合适之处，选“有”并写明原因。</p></li>
+          <li><h3>题面是否机器味重？</h3><p>只评英文题面，不评系统生成的逐跳说明。生硬、模板化或不像真人会问，就选“是”，用自然英文重写，保留原意、线索和答案范围，不增加解题提示。</p>
+            <div class="rewrite-example"><span>生硬</span><span lang="en">What is the designated return location for my borrowed novel?</span><span>改写</span><span lang="en">Where should I return the novel I borrowed?</span></div>
+          </li>
+          <li><h3>题面是否为隐性链条？</h3><p>按上面的断句标准判断。单独判断隐性，不把附带的图片、列表或逐跳说明当作提问的一部分。</p></li>
+          <li><h3>每一跳和最终答案</h3><p>点击证据核对每一步，答案不对就写出纠正。最后再单独核对最终答案，确认范围、顺序和完整性都符合要求。</p></li>
+          <li><h3>整条链是否成立？</h3><p>按图中的两条箭头分别检查。两条个人分支应该彼此独立。如果一条分支可以省略、依赖了另一条分支，或者材料直接给出了答案，请勾选有问题的箭头并写明改法。整题有捷径或跳数不合理时，也可在整条链下说明。</p>
+            <details><summary>怎样识别捷径？</summary><p>假如取餐表里所有燕麦拿铁都在 6 号窗口领取，不知道排练地点也能答对。此时勾选 ② → ③，并建议在不同场地为燕麦拿铁指定不同窗口。题面仍然可以是隐性的。</p></details>
+          </li>
+        </ol>
+        <p class="fine">31 道题的历史图片尚未生成，请根据标注的图像字段核对。当前图片可点击放大。</p>
+      </section>
+    </div>
+    <aside class="panel rail start" id="start">
+      <div class="eyebrow">YOUR REVIEW</div>
+      <h2>开始审核这 200 题</h2>
+      <p id="scope">100 位用户 · 每位 2 题 · 每人一页</p>
+      <form id="reviewer-form">
+        <label for="reviewer-name">审核人姓名 <span class="fine">必填</span></label>
+        <input id="reviewer-name" name="reviewer" autocomplete="name" maxlength="100" required placeholder="请输入姓名">
+        <button class="primary" type="submit" id="enter">进入第 1 位 →</button>
+      </form>
+      <p class="fine" id="progress-note">每页完成后点“保存并下一页”。最后一页完成后统一导出。</p>
+      <div class="backups">
+        <button id="human-import">恢复审核 JSON</button>
+        <input type="file" id="human-import-file" accept=".json,.jsonl,application/json" hidden>
+        <button id="human-export-all">导出整体进度</button>
+      </div>
+      <p class="message" role="status" id="message"></p>
+      <p class="fine">本轮进度与千题审核分开保存，仅保存在当前浏览器。换设备前请导出 <strong id="filename-preview">姓名-分支200.json</strong>，再用相同姓名恢复。</p>
+    </aside>
+  </main>
+</body>
+</html>
