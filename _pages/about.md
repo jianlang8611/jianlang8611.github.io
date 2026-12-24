@@ -131,6 +131,7 @@ Feel free to contact me if you have any questions about my research or potential
 - The **Implicit Modality-Reduction (IMR) bottleneck** in existing modality-missing prompt-tuning methods, and a new metric **Normalized Missing-modality Mutual Information (NM2I)** quantifies IMR.
 - A minimalist **Modal-Contextualized Prompting** method (**AOEPT**) breaks IMR.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2025</div><img src='images/redeem.jpg' alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -143,6 +144,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 - REDEEM, the extension work of our RAGPT.
 - Proposing a **retrieval-guided conditional generation** paradigm for enhancing the **modality-missing robustness** of pre-trained Multimodal Transformer.
+</div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2025</div><img src='images/ragpt.jpg' style="--crop-ratio: 1858 / 766" alt="sym" width="100%"></div>
@@ -157,6 +159,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 
 - RAGPT, a novel **retrieval-augmented dynamic prompt-tuning** framework for enhancing the **modality-missing robustness** of pre-trained Multimodal Transformer.
+</div>
 </div>
 
 <div style="margin-top: 32px;"></div>
@@ -175,6 +178,7 @@ Feel free to contact me if you have any questions about my research or potential
 - RADAR, the first work to achieves the **test-time adaptation** of the Fake News Video Detection, 
 - Enabling fast adaptation to evolving news videos with **shifting topic-level distributions** in the dynamic world.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">KDD 2026</div><img src='images/alarm.jpg' style="--crop-ratio: 2126 / 896" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -189,6 +193,7 @@ Feel free to contact me if you have any questions about my research or potential
 - ALARM, the first **label-free** harmful meme detection framework powered by LMM self-improvement
 - Enabling **prompt and robust adaptation** to **evolving topics and themes** of harmful web memes.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'> <div class="badge">ACL 2026</div><img src='images/leaf.jpg' style="--crop-ratio: 1678 / 980" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -200,6 +205,7 @@ Feel free to contact me if you have any questions about my research or potential
 **ACL 2026 Findings** \| [**PDF**](/papers/LEAF.pdf) \| [**Github**](https://github.com/Jian-Lang/LEAF) \| <button type="button" class="paper-bib" data-bib="leaf">Bib</button>
 
 - LEAF, the first lightweight while explainable hateful video detection framework powered by SG-CoT guided MLLM distillation.
+</div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">AAAI 2026</div><img src='images/scanner.jpg' style="--crop-ratio: 2062 / 851" alt="sym" width="100%"></div>
@@ -213,6 +219,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 - SCANNER, the first **test-time adaptation** framework tailored for distribution shifting hate video detection.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'> <div class="badge">ICCV 2025</div><img src='images/crave.jpg' alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -223,6 +230,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 **ICCV 2025** \| **CCF A** \| [**PDF**](/papers/CRAVE.pdf) \| [**Github**](https://github.com/ronpay/CRAVE) \| <button type="button" class="paper-bib" data-bib="crave">Bib</button>
 
 - CRAVE, a novel **cross-domain retrieval augmentation** framework that transfers knowledge from resource-rich image-text domain to enhance malicious video detection with scarce training data.
+</div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'> <div class="badge">WWW 2025</div><img src='images/more.jpg' alt="sym" width="100%"></div>
@@ -237,6 +245,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 - MoRE, a novel **mixture of retrieval-augmented multimodal experts** framework to enhance hate video detection.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">WWW 2025</div><img src='images/exmrd.jpg' style="--crop-ratio: 1846 / 759" alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -249,6 +258,7 @@ Jiao Li, **Jian Lang** (Project Leader), Xikai Tang, Wenzheng Shu, Ting Zhong†
 
 - ExMRD, the first **explainable fake news video detection** framework powered by the Chain-of-Thought Reasoning.
 </div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">ICME 2025</div><img src='images/real.jpg' alt="sym" width="100%"></div>
 <div class='paper-box-text' markdown="1">
@@ -260,6 +270,7 @@ Yili Li, **Jian Lang**, [Rongpei Hong](https://rongpei.org), Qing Chen, Zhangtao
 **ICME 2025** \| **CCF B** \| [**PDF**](/papers/REAL.pdf) \| [**Github**](https://github.com/Jian-Lang/REAL) \| <button type="button" class="paper-bib" data-bib="real">Bib</button> \| [![](https://img.shields.io/github/stars/Jian-Lang/REAL?style=social&label=REAL%20Stars)](https://github.com/Jian-Lang/REAL)
 
 - REAL, a novel model-agnostic framework that generates **manipulation-aware representations** to enhance existing methods in detecting fake news videos with only subtle modifications to the original authentic ones.
+</div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div class="badge">SIGIR 2024</div><img src='images/mmra.jpg' alt="sym" width="100%"></div>
@@ -274,6 +285,7 @@ Ting Zhong, **Jian Lang**, Yifan Zhang, Zhangtao Cheng†, Kunpeng Zhang, Fan Zh
 
 
 - MMRA, a **multi-modal retrieval-augmented popularity prediction** model that enhances prediction accuracy using relevant retrieved information.
+</div>
 </div>
 
 <span class='anchor' id='projects-resources'></span>
