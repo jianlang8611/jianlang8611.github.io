@@ -58,20 +58,6 @@ Feel free to contact me if you have any questions about my research or potential
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div class="badge">arXiv 2026</div><span class="paper-ribbon">Survey</span><img src='images/mllm-survey.png' alt="Examples of five personalized MLLM capabilities, from recognizing a user's dog to fetching their cup" width="100%"></div>
-<div class='paper-box-text' markdown="1">
-
-[Personalizing Multimodal Large Language Models: Targets, Capabilities, and Mechanisms](https://arxiv.org/abs/2612.41901)
-
-[Rongpei Hong](https://rongpei.org), **Jian Lang**, Fan Zhou†
-
-**arXiv 2026** \| [**PDF**](https://arxiv.org/pdf/2612.41901) \| <button type="button" class="paper-bib" data-bib="mllm-survey">Bib</button>
-
-- How can an assistant recognize **your dog** in a photo or remember **where you left your keys**?
-- We review **47 systems** and **38 benchmarks** to explore what MLLMs learn about each user, what that knowledge enables, and how they acquire and use it over time.
-</div>
-</div>
-
 <div class='paper-box'><div class='paper-box-image'><div class="badge">ICLR 2027</div><img src='images/smile.jpg' style="--crop-ratio: 1218 / 700" alt="SMILE distills conversation history for the current query before a larger model answers" width="100%"></div>
 <div class='paper-box-text' markdown="1">
 
@@ -98,6 +84,20 @@ Feel free to contact me if you have any questions about my research or potential
 
 - We are the first to define **Trustworthy MLLM Personalization**. Can an assistant create a **false sense of familiarity** over long-term interactions?
 - **PersonaTrust** is the **first benchmark** for this task. It tests whether assistants ground answers in user history, acknowledge missing evidence, and flag conflicting assumptions.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div class="badge">arXiv 2026</div><span class="paper-ribbon">Survey</span><img src='images/mllm-survey-fig4.png' alt="Examples of five personalized MLLM capabilities, from recognizing a user's dog to fetching their cup" width="100%"></div>
+<div class='paper-box-text' markdown="1">
+
+[Personalizing Multimodal Large Language Models: Targets, Capabilities, and Mechanisms](https://arxiv.org/abs/2612.41901)
+
+[Rongpei Hong](https://rongpei.org), **Jian Lang**, Fan Zhou†
+
+**arXiv 2026** \| [**PDF**](https://arxiv.org/pdf/2612.41901) \| <button type="button" class="paper-bib" data-bib="mllm-survey">Bib</button>
+
+- How can an assistant recognize **your dog** in a photo or remember **where you left your keys**? We present the **first comprehensive, up-to-date survey of MLLM personalization**.
+- We review **47 systems** and **38 benchmarks** to explore what MLLMs learn about each user, what that knowledge enables, and how they acquire and use it over time.
 </div>
 </div>
 
