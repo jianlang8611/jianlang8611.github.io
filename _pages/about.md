@@ -21,6 +21,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 
 # 🔥 News
+- *2026.12*: &nbsp;🎉🚀 We're thrilled to share the [**first comprehensive, up-to-date survey of personalized MLLM assistants**](https://arxiv.org/abs/2612.41901), now on arXiv!
 - *2026.12*: &nbsp;🎉🎉 3 Papers are accepted to ICLR 2027! See you in San Francisco!
 - *2026.10*: &nbsp;🎉🎉 Selected for the 2026 [Young Science and Technology Scientists Sponsorship Program by CAST - Doctoral Student Special Plan](https://rczx.cast.org.cn/sy/tzgg/art/2026/art_3c9cc64b5a914fa2b0e43e113ce66c39.html), with the China Computer Federation (CCF) as the sponsoring society!
 - *2026.09*: &nbsp;🎉🎉 1 Paper is accepted by NeurIPS 2026! Congrats to my golden partner Rongpei.
@@ -54,6 +55,20 @@ Feel free to contact me if you have any questions about my research or potential
 
 - We define **Personalized Visual Imagination (VIMG)** as a novel text-to-image (T2I) task: Can long-term everday interactions help a personal MLLM assistant render the same T2I prompt as different users **imagine** it?
 - **VIMG-Bench** covers 100 users, six domains, and 30 subdomains, with 168K multimodal interactions per user and 3K evaluation instances.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div class="badge">arXiv 2026</div><span class="paper-ribbon">Survey</span><img src='images/mllm-survey.png' alt="Examples of five personalized MLLM capabilities, from recognizing a user's dog to fetching their cup" width="100%"></div>
+<div class='paper-box-text' markdown="1">
+
+[Personalizing Multimodal Large Language Models: Targets, Capabilities, and Mechanisms](https://arxiv.org/abs/2612.41901)
+
+[Rongpei Hong](https://rongpei.org), **Jian Lang**, Fan Zhou†
+
+**arXiv 2026** \| [**PDF**](https://arxiv.org/pdf/2612.41901) \| <button type="button" class="paper-bib" data-bib="mllm-survey">Bib</button>
+
+- How can an assistant recognize **your dog** in a photo or remember **where you left your keys**?
+- We review **47 systems** and **38 benchmarks** to explore what MLLMs learn about each user, what that knowledge enables, and how they acquire and use it over time.
 </div>
 </div>
 
