@@ -94,7 +94,7 @@ Feel free to contact me if you have any questions about my research or potential
 
 [Rongpei Hong](https://rongpei.org), **Jian Lang**, Fan Zhou†
 
-**arXiv 2026** \| [**PDF**](https://arxiv.org/pdf/2612.41901) \| <button type="button" class="paper-bib" data-bib="mllm-survey">Bib</button>
+**arXiv 2026** \| [**PDF**](https://arxiv.org/pdf/2612.41901) \| [**GitHub**](https://github.com/ronpay/awesome-personalized-multimodal-ai) \| <button type="button" class="paper-bib" data-bib="mllm-survey">Bib</button>
 
 - How can an assistant recognize **your dog** in a photo or remember **where you left your keys**? We present the **first comprehensive, up-to-date survey of MLLM personalization**.
 - We review **47 systems** and **38 benchmarks** to explore what MLLMs learn about each user, what that knowledge enables, and how they acquire and use it over time.
